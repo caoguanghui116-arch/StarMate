@@ -16,7 +16,7 @@ import com.mashang.starmate.mapper.manager.DrivingDriverLicenseTypeMapper;
 import com.mashang.starmate.mapper.manager.DrivingStudentManagerMapper;
 import com.mashang.starmate.mapper.manager.InstructorStudentManagerMapper;
 import com.mashang.starmate.service.manager.IDrivingStudentManagerService;
-import com.ruoyi.common.utils.StringUtils;
+import com.mashang.starmate.common.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

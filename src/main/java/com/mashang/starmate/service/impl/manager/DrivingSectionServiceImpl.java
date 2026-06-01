@@ -8,7 +8,7 @@ import com.mashang.starmate.domain.param.manager.update.DrivingSectionUpdate;
 import com.mashang.starmate.mapper.manager.DrivingSectionMapper;
 import com.mashang.starmate.mapping.manager.DrivingSectionMapping;
 import com.mashang.starmate.service.manager.IDrivingSectionService;
-import com.ruoyi.common.utils.StringUtils;
+import com.mashang.starmate.common.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

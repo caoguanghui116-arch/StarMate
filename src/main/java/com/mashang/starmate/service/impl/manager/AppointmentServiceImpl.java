@@ -25,15 +25,12 @@ import com.mashang.starmate.mapping.student.CreateAppointmentMapping;
 import com.mashang.starmate.service.impl.student.AppointmentPeakVO;
 import com.mashang.starmate.service.manager.IAppointmentService;
 import com.mashang.starmate.service.manager.IRedisAppointmentLockService;
-import com.openai.client.OpenAIClient;
-import com.openai.client.okhttp.OpenAIOkHttpClient;
-import com.openai.models.chat.completions.ChatCompletion;
-import com.openai.models.chat.completions.ChatCompletionCreateParams;
-import com.ruoyi.common.constant.AppointmentConstants;
-import com.ruoyi.common.constant.InstructorConstants;
-import com.ruoyi.common.core.page.PageQuery;
-import com.ruoyi.common.utils.SecurityUtils;
-import com.ruoyi.common.utils.StringUtils;
+import com.mashang.starmate.service.ai.DashScopeAIService;
+import com.mashang.starmate.common.constant.AppointmentConstants;
+import com.mashang.starmate.common.constant.InstructorConstants;
+import com.mashang.starmate.common.page.PageQuery;
+import com.mashang.starmate.common.utils.SecurityUtils;
+import com.mashang.starmate.common.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -72,6 +69,9 @@ public class    AppointmentServiceImpl extends ServiceImpl<AppointmentMapper, Dr
 
     @Autowired
     private IRedisAppointmentLockService redisAppointmentLockService;
+
+    @Autowired
+    private DashScopeAIService dashScopeAIService;
 
     @Override
     public int countYesterdayStatusOne() {
@@ -460,11 +460,6 @@ public class    AppointmentServiceImpl extends ServiceImpl<AppointmentMapper, Dr
         // 1. 本周真实统计
         List<AppointmentPeakVO> thisWeekPeaks = getWeeklyAppointmentPeaks();
 
-        OpenAIClient client = OpenAIOkHttpClient.builder()
-                .apiKey("sk-5ff2e4ff2fde44119d68cb8dce3f9e5b")
-                .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
-                .build();
-
         String prompt = """
     以下是基于历史数据预测的【下周预约次数】：
 
@@ -478,32 +473,12 @@ public class    AppointmentServiceImpl extends ServiceImpl<AppointmentMapper, Dr
     5. 只返回 JSON 数组，不要任何解释
     """.formatted(JSON.toJSONString(thisWeekPeaks));
 
-        ChatCompletionCreateParams params =
-                ChatCompletionCreateParams.builder()
-                        .model("qwen-plus")
-                        .addUserMessage(prompt)
-                        .build();
-
-        ChatCompletion completion =
-                client.chat().completions().create(params);
-
-        String content = completion.choices()
-                .get(0)
-                .message()
-                .content()
-                .orElse("[]");
+        String content = dashScopeAIService.chat(prompt);
 
         // 清洗 ```json
         content = content.replaceAll("```json", "")
                 .replaceAll("```", "")
                 .trim();
-        try {
-            ChatCompletion chatCompletion = client.chat().completions().create(params);
-            System.out.println(chatCompletion);
-        } catch (Exception e) {
-            System.err.println("Error occurred: " + e.getMessage());
-            e.printStackTrace();
-        }
         return JSON.parseArray(content, AppointmentPeakVO.class);
     }
 
@@ -512,13 +487,7 @@ public class    AppointmentServiceImpl extends ServiceImpl<AppointmentMapper, Dr
         // 1. 本周真实数据
         List<AppointmentPeakVO> thisWeekPeaks = getWeeklyAppointmentPeaks();
 
-        // 2. AI 客户端（建议后面抽成 Bean）
-        OpenAIClient client = OpenAIOkHttpClient.builder()
-                .apiKey("sk-5ff2e4ff2fde44119d68cb8dce3f9e5b")
-                .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
-                .build();
-
-        // 3. Prompt
+        // 2. Prompt
         String prompt = """
 你是一个驾校预约系统的运营分析助手。
 
@@ -530,26 +499,11 @@ public class    AppointmentServiceImpl extends ServiceImpl<AppointmentMapper, Dr
 2. 重点关注：高峰时段、低峰时段、排班与价格策略
 3. 建议必须具体、可执行
 4. 建议条数不超过 3 条
-5. 直接以“基于历史数据分析，建议：”开头
+5. 直接以”基于历史数据分析，建议：”开头
 """.formatted(JSON.toJSONString(thisWeekPeaks));
 
-        // 4. 请求参数
-        ChatCompletionCreateParams params =
-                ChatCompletionCreateParams.builder()
-                        .model("qwen-plus")
-                        .addUserMessage(prompt)
-                        .build();
-
-        // 5. 调用 AI
-        ChatCompletion completion =
-                client.chat().completions().create(params);
-
-        // 6. 返回给前端直接展示
-        return completion.choices()
-                .get(0)
-                .message()
-                .content()
-                .orElse("暂无智能建议");
+        // 3. 调用百炼 AI
+        return dashScopeAIService.chat(prompt);
     }
 
     @Override
@@ -598,27 +552,9 @@ public class    AppointmentServiceImpl extends ServiceImpl<AppointmentMapper, Dr
 """.formatted(JSON.toJSONString(statList));
 
         // ================================
-        // 4️⃣ 调用 AI（真正让 AI 做判断）
+        // 4️⃣ 调用百炼 AI
         // ================================
-        OpenAIClient client = OpenAIOkHttpClient.builder()
-                .apiKey("sk-5ff2e4ff2fde44119d68cb8dce3f9e5b")
-                .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
-                .build();
-
-        ChatCompletionCreateParams params =
-                ChatCompletionCreateParams.builder()
-                        .model("qwen-plus")
-                        .addUserMessage(prompt)
-                        .build();
-
-        ChatCompletion completion =
-                client.chat().completions().create(params);
-
-        String content = completion.choices()
-                .get(0)
-                .message()
-                .content()
-                .orElse("[]");
+        String content = dashScopeAIService.chat(prompt);
 
         // ================================
         // 5️⃣ 清洗 AI 返回的 ```json

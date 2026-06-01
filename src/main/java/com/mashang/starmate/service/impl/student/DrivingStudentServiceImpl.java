@@ -5,7 +5,7 @@ import com.mashang.starmate.domain.entity.DrivingStudent;
 import com.mashang.starmate.domain.vo.student.DrivingStudentDtlVo;
 import com.mashang.starmate.mapper.student.DrivingStudentMapper;
 import com.mashang.starmate.service.student.IDrivingStudentService;
-import com.ruoyi.common.config.RuoYiConfig;
+import com.mashang.starmate.common.config.StarMateConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +15,7 @@ public class DrivingStudentServiceImpl extends ServiceImpl<DrivingStudentMapper,
     private DrivingStudentMapper drivingStudentMapper;
 
     @Autowired
-    private RuoYiConfig ruoYiConfig;
+    private StarMateConfig starMateConfig;
 
     // 纯原生查询：只拼接域名，不修改路径格式
     @Override
@@ -23,7 +23,7 @@ public class DrivingStudentServiceImpl extends ServiceImpl<DrivingStudentMapper,
         DrivingStudentDtlVo vo = drivingStudentMapper.selectById(studentId);
 //        if (vo != null && vo.getAvatar() != null && !vo.getAvatar().startsWith("http")) {
 //            // 只做2件事：1. 拼接域名 2. 处理多余斜杠（仅容错，不修改路径本身）
-//            String fullUrl = ruoYiConfig.getDomain() + vo.getAvatar();
+//            String fullUrl = starMateConfig.getDomain() + vo.getAvatar();
 //            fullUrl = fullUrl.replaceAll("(?<!http:|https:)//+", "/");
 //            vo.setAvatar(fullUrl);
 //        }
@@ -48,7 +48,7 @@ public class DrivingStudentServiceImpl extends ServiceImpl<DrivingStudentMapper,
 //        drivingStudentMapper.updateAvatar(studentId, ruoyiOriginalPath);
 //
 //        // 3. 拼接域名，返回完整URL
-//        String fullAvatarUrl = ruoYiConfig.getDomain() + ruoyiOriginalPath;
+//        String fullAvatarUrl = starMateConfig.getDomain() + ruoyiOriginalPath;
 //        fullAvatarUrl = fullAvatarUrl.replaceAll("(?<!http:|https:)//+", "/");
 //        return fullAvatarUrl;
 //    }

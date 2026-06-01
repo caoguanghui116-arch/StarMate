@@ -4,6 +4,16 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+/**
+ * 驾驶培训财务月度统计VO
+ * <p>
+ * 用于管理端财务管理页面展示月度财务统计详情，按行展示总收入、学员缴费、
+ * 总支出、其他收入、净利润、平均客单价六大指标及其增长率/占比。
+ * 对应接口：管理端-财务管理-月度详细统计。
+ * </p>
+ *
+ * @author StarMate
+ */
 @Data
 @ApiModel(value = "DrivingFinanceStatisticsVo", description = "驾驶培训财务统计月数据返回对象")
 public class DrivingFinanceStatisticsVo {

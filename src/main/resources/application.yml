@@ -18,7 +18,6 @@ server:
 logging:
   level:
     root: info
-    com.ruoyi: debug
     org.springframework: warn
     com.mashang.starmate: debug
     com.mashang.starmate.mapper: DEBUG
@@ -139,7 +138,7 @@ token:
 
 # ---------- MyBatis Plus配置 ----------
 mybatis-plus:
-  typeAliasesPackage: com.mashang.starmate.domain.entity,com.ruoyi.common.core.domain.entity
+  typeAliasesPackage: com.mashang.starmate.domain.entity
   mapperLocations: classpath*:mapper/**/*Mapper.xml
   configLocation: classpath:mybatis/mybatis-config.xml
   global-config:
@@ -164,6 +163,12 @@ xss:
   enabled: true
   excludes: /system/notice
   urlPatterns: /system/*,/monitor/*,/tool/*
+
+# ---------- 百炼DashScope AI配置 ----------
+dashscope:
+  api-key: sk-5ff2e4ff2fde44119d68cb8dce3f9e5b
+  base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  model: qwen-plus
 
 # ---------- 支付宝支付配置（沙箱环境）----------
 alipay:

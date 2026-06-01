@@ -12,7 +12,7 @@ import com.mashang.starmate.domain.vo.manager.DrivingGroupMonthVo;
 import com.mashang.starmate.mapper.manager.DrivingBillRecordMapper;
 import com.mashang.starmate.mapper.student.DrivingCourseAttributeMapper;
 import com.mashang.starmate.service.manager.IDrivingBillRecordService;
-import com.ruoyi.common.utils.StringUtils;
+import com.mashang.starmate.common.utils.StringUtils;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

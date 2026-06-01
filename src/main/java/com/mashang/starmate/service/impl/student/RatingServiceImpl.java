@@ -6,6 +6,14 @@ import com.mashang.starmate.mapper.student.RatingMapper;
 import com.mashang.starmate.service.student.IRatingService;
 import org.springframework.stereotype.Service;
 
+/**
+ * 评价服务实现（学员端）
+ *
+ * <p>继承 MyBatis Plus ServiceImpl，自动获得通用CRUD方法</p>
+ * <p>当前无自定义业务逻辑，所有操作直接委托给 RatingMapper</p>
+ *
+ * @author StarMate
+ */
 @Service
 public class RatingServiceImpl extends ServiceImpl<RatingMapper, DrivingRating> implements IRatingService {
 }

@@ -10,7 +10,7 @@ import com.mashang.starmate.mapper.student.DrivingContentMapper;
 import com.mashang.starmate.mapper.student.DrivingStudentMapper;
 import com.mashang.starmate.mapping.student.DrivingContentMapping;
 import com.mashang.starmate.service.student.IDrivingContentService;
-import com.ruoyi.common.utils.SecurityUtils;
+import com.mashang.starmate.common.utils.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

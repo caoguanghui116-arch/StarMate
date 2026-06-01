@@ -1,11 +1,22 @@
 package com.mashang.starmate.domain.vo.manager;
 
 import com.alibaba.excel.annotation.ExcelProperty;
-import com.ruoyi.common.annotation.Excel;
+import com.mashang.starmate.common.annotation.Excel;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+/**
+ * 财务年度统计数据VO
+ * <p>
+ * 用于管理端财务管理页面展示年度财务统计指标数据，包括年度总收入、总支出、
+ * 净利润、学员总数、培训完成率、利润率等核心年度指标及同比增长率。
+ * 也可通过Excel注解导出为年度财务报表。
+ * 对应接口：管理端-财务管理-年度统计数据。
+ * </p>
+ *
+ * @author StarMate
+ */
 @Data
 @ApiModel(value = "DrivingBillYearMessageVo", description = "财务年度统计数据返回对象")
 public class DrivingBillYearMessageVo {

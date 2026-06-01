@@ -11,8 +11,8 @@ import com.mashang.starmate.mapper.student.InstructorStudentMapper;
 import com.mashang.starmate.mapper.student.StudentMapper;
 import com.mashang.starmate.mapper.student.StudentObjectMapper;
 import com.mashang.starmate.service.manager.IInstructorService;
-import com.ruoyi.common.constant.ObjectConstants;
-import com.ruoyi.common.utils.SecurityUtils;
+import com.mashang.starmate.common.constant.ObjectConstants;
+import com.mashang.starmate.common.utils.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

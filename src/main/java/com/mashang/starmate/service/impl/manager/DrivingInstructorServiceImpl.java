@@ -16,7 +16,7 @@ import com.mashang.starmate.mapper.manager.DrivingInstructorMapper;
 import com.mashang.starmate.mapper.manager.DrivingRatingMapper;
 import com.mashang.starmate.mapper.manager.DrivingStudentManagerMapper;
 import com.mashang.starmate.service.manager.IDrivingInstructorService;
-import com.ruoyi.common.utils.StringUtils;
+import com.mashang.starmate.common.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;

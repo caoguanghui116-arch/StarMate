@@ -7,7 +7,7 @@ import com.mashang.starmate.domain.vo.student.BillRecordListVo;
 import com.mashang.starmate.mapper.manager.BillRecordMapper;
 import com.mashang.starmate.mapper.student.PayMapper;
 import com.mashang.starmate.service.manager.IBillRecordService;
-import com.ruoyi.common.utils.SecurityUtils;
+import com.mashang.starmate.common.utils.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

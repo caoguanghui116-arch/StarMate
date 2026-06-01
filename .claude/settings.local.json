@@ -6,7 +6,10 @@
       "Bash(./mvnw test-compile *)",
       "Bash(cd /d D:\\\\Javaxiangmudaima\\\\StarMate)",
       "Bash(mvn compile *)",
-      "Bash(mvn clean *)"
+      "Bash(mvn clean *)",
+      "Bash(xxd)",
+      "Bash(sed -i 's/\\\\xe2\\\\x80\\\\x9c\\\\xe2\\\\x80\\\\x9d\\\\xe2\\\\x80\\\\x9d/\"\"\"/g' src/main/java/com/mashang/starmate/service/impl/manager/AppointmentServiceImpl.java)",
+      "Bash(sed -i 's/\\\\xe2\\\\x80\\\\x9c\\\\xe2\\\\x80\\\\x9c\\\\xe2\\\\x80\\\\x9d/\"\"\"/g' src/main/java/com/mashang/starmate/service/impl/manager/AppointmentServiceImpl.java)"
     ]
   }
 }

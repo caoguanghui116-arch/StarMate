@@ -10,7 +10,7 @@ import com.mashang.starmate.domain.param.student.update.DrivingCourseRecordQuery
 import com.mashang.starmate.domain.vo.student.DrivingCourseAttributeVO;
 import com.mashang.starmate.mapper.student.*;
 import com.mashang.starmate.service.student.IDrivingCourseRecordService;
-import com.ruoyi.common.utils.SecurityUtils;
+import com.mashang.starmate.common.utils.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

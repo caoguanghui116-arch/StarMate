@@ -8,7 +8,7 @@ import com.mashang.starmate.domain.entity.DrivingLocation;
 import com.mashang.starmate.domain.vo.manager.DrivingLocationListVo;
 import com.mashang.starmate.mapper.manager.DrivingLocationMapper;
 import com.mashang.starmate.service.manager.IDrivingLocationService;
-import com.ruoyi.system.service.ISysDictDataService;
+import com.mashang.starmate.system.service.ISysDictDataService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;

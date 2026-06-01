@@ -7,7 +7,7 @@ import com.mashang.starmate.domain.entity.DrivingInstructor;
 import com.mashang.starmate.mapper.manager.DrivingCoachTimeScheduleMapper;
 import com.mashang.starmate.mapper.manager.DrivingInstructorMapper;
 import com.mashang.starmate.service.manager.IDrivingCoachTimeScheduleService;
-import com.ruoyi.common.utils.SecurityUtils;
+import com.mashang.starmate.common.utils.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
