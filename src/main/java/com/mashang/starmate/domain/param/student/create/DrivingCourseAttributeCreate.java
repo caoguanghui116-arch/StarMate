@@ -1,0 +1,14 @@
+package com.mashang.starmate.domain.param.student.create;
+
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+@Data
+public class DrivingCourseAttributeCreate {
+
+    private String attributeName;
+    private String Introduction;
+    private String type;
+    @ApiModelProperty(value = "课程标签")
+    private String attributeLabel;
+}

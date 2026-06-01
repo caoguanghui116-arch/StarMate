@@ -1,0 +1,14 @@
+package com.mashang.starmate.domain.param.manager.update;
+
+import lombok.Data;
+
+@Data
+public class DrivingSectionUpdate {
+
+    private Long sectionId;
+    private String sectionName;
+    private Long chapterId;
+    private String sectionExplain;
+    private String picture;
+    private String pictureExplain;
+}

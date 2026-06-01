@@ -1,0 +1,177 @@
+# ============================================================
+# StarMate 驾校管理系统 - 主配置文件
+# ============================================================
+
+# ---------- 服务器配置 ----------
+server:
+  port: 11339
+  servlet:
+    context-path: /
+  tomcat:
+    uri-encoding: UTF-8
+    accept-count: 1000
+    threads:
+      max: 800
+      min-spare: 100
+
+# ---------- 日志配置 ----------
+logging:
+  level:
+    root: info
+    com.ruoyi: debug
+    org.springframework: warn
+    com.mashang.starmate: debug
+    com.mashang.starmate.mapper: DEBUG
+    org.mybatis: debug
+    tk.mybatis: debug
+
+# ---------- 用户安全配置 ----------
+user:
+  password:
+    maxRetryCount: 5
+    lockTime: 10
+
+# ---------- Spring框架配置 ----------
+spring:
+  # 邮件服务配置（QQ邮箱SMTP）
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: ${MAIL_USERNAME:your-email@qq.com}
+    password: ${MAIL_PASSWORD:your-auth-code}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          socketFactory:
+            class: javax.net.ssl.SSLSocketFactory
+            port: 465
+          starttls:
+            enable: false
+
+  # 数据源配置（Druid连接池）
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    druid:
+      master:
+        url: jdbc:mysql://120.78.172.212:3306/ms_stu_pro339?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+        username: student
+        password: Student@123
+      slave:
+        enabled: false
+        url:
+        username:
+        password:
+      initialSize: 5
+      minIdle: 10
+      maxActive: 20
+      maxWait: 60000
+      connectTimeout: 30000
+      socketTimeout: 60000
+      timeBetweenEvictionRunsMillis: 60000
+      minEvictableIdleTimeMillis: 300000
+      maxEvictableIdleTimeMillis: 900000
+      validationQuery: SELECT 1 FROM DUAL
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      webStatFilter:
+        enabled: true
+      statViewServlet:
+        enabled: true
+        allow:
+        url-pattern: /druid/*
+        login-username: ruoyi
+        login-password: 123456
+      filter:
+        stat:
+          enabled: true
+          log-slow-sql: true
+          slow-sql-millis: 1000
+          merge-sql: true
+        wall:
+          config:
+            multi-statement-allow: true
+
+  # 国际化资源配置
+  messages:
+    basename: i18n/messages
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+  # 热部署
+  devtools:
+    restart:
+      enabled: true
+
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    password:
+    timeout: 10s
+    lettuce:
+      pool:
+        min-idle: 0
+        max-idle: 8
+        max-active: 8
+        max-wait: -1ms
+
+  # MVC路径匹配策略
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+# ---------- Token认证配置 ----------
+token:
+  header: Authorization
+  secret: abcdefghijklmnopqrstuvwxyz
+  expireTime: 720
+
+# ---------- MyBatis Plus配置 ----------
+mybatis-plus:
+  typeAliasesPackage: com.mashang.starmate.domain.entity,com.ruoyi.common.core.domain.entity
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+  configLocation: classpath:mybatis/mybatis-config.xml
+  global-config:
+    db-config:
+      logic-delete-field: delFlag
+      logic-delete-value: 2
+      logic-not-delete-value: 0
+
+# ---------- PageHelper分页插件配置 ----------
+pagehelper:
+  helperDialect: mysql
+  supportMethodsArguments: true
+  params: count=countSql
+
+# ---------- Swagger API文档配置 ----------
+swagger:
+  enabled: true
+  pathMapping: /
+
+# ---------- XSS防护配置 ----------
+xss:
+  enabled: true
+  excludes: /system/notice
+  urlPatterns: /system/*,/monitor/*,/tool/*
+
+# ---------- 支付宝支付配置（沙箱环境）----------
+alipay:
+  appId: 9021000151615886
+  merchantPrivateKey: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCi/EEVgRtmaKEbHd6siH0LgghLjB2ym936gy4cC+hMYDAdQ+Uf+8amS/YkIyK/syhpD4+Q+PP1N58ZViZHRR3+j+NXHXXebphTj764l3xNZ75mzgFlXlQ7TjwUasRlCfhEh1aHdA7QCpNj+8nT0lAxmp+Txmb3zytnDnZa+jPokajPvCUBzQtM97c98eDmvjDkLHuhKvFKyFR4iHtpP8ercSWuAqiWp0akhkLtcmg0Ra2tJnX3gnUMvNJOx3OlJfUzPdzQQicmTMCeAz85q6zP4UTVN4kw1kaRsS22OZQoQWjDwb1tzfUpuZVadm0eJEfJ3wiKhGBEJetWj6lcAJEVAgMBAAECggEACTBtvvejgtedVbkOZ+3eFvsC2reQqRROpKQmwmANfdjifZPpZC8+2Ptpakos2GAShDHjZ0oR/x5esv//cn88HLEiITRBBAR6RCPTnfa0hGy3+HXe8EcsOpfDnWcToZq5S6vRvhtWBnbCLp3wmCfAa7uLCbri7U/Z45qWI7T9njwY/OhJvCw71440X//fWhFunZhp4yiO84V7CWIaWLMi1n/ym/OwYUvtT3eQzkkeY2eMnz8x79IhFJCRfmHpz8Naf0LlAxeQL8uLXIEVMRy+5OVSnqfq5YZ/rzbZWSR6jQWroJFFrL5o88WgzNx5WfkzoLjf+d8Un4J2N9OTC6mPoQKBgQDjaCGEOWfEK+7E3p1M24jbzktt0yEbXisTIKCYWU/9vpeHllBQuIjQDbz87vWW0eCsf1dlS4De5LQfWDcrF86TG9DL5m7+EX2El7yOuhB+2O1vbkzmiaMb2KfkO3QFBR9lgYhdXmy8PkS463El8s1Yo1afU5Ubs+Jb6dK9nfmzbQKBgQC3en/FZsc+Iwp5zl+jovPhzAWIU5W1xYJD/E3j1ol9dlJwcTB79wofDrkuT0bMxoM1x1osG1bPrqzBuUoWIvsUlznHIMuomyrigfwGDJnc2/yHC20OfutOWqLZGnsINXo76mFnZye9GUgQkdnSrIOCumq1pq8T4tfYJtiS1gajSQKBgBQmUunzaDViqyp4izmXLj5Dvj1B+uoA4xIzzucQ6tyR+b1C3WT5pO3Ced9zkQFHIYBHXEgWc5nMbAVm/KRt3Jj+WvbmOSl8BUIta8C9zd5ffFJmVJwM0A4UmXPIrNQRCyIkYx/a0Qmw/sff3Mu/AuD6wB8n+ctVmhYI1uqER+7VAoGAaZ+7rohcawkBHt4PcMR+YZ5yEOkNZnctZrX4oREAVZmoG9MNdk/hI7/2GxLIT1p4bp006+9RKn4ENgHVBKleoZvtRxU6KPYq2fq6e0EF0n9SAOwy/AVUsOa8mP8FlNQ0agmjyUM5PUMwmVldbEqj6r4mcCxk3a3ZVDYIt38+kwECgYBpzmuupFAgqseP321AynREDAG7/BJur4hPPQQ+4Dnaw6SgU/VnAKXOjZgSfxsYm0CJ651CRMX8IxTV8S7ebB5Fx58X/Z9j/U9/kqWeg6GVVMcNa+4XTH6KCK4Y9Vo2LnSU71YWmHwrI2HGGSsKhwuxdkV8qO/iMCzBY3D12v6OvA==
+  alipayPublicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAovxBFYEbZmihGx3erIh9C4IIS4wdspvd+oMuHAvoTGAwHUPlH/vGpkv2JCMiv7MoaQ+PkPjz9TefGVYmR0Ud/o/jVx113m6YU4++uJd8TWe+Zs4BZV5UO048FGrEZQn4RIdWh3QO0AqTY/vJ09JQMZqfk8Zm988rZw52Wvoz6JGoz7wlAc0LTPe3PfHg5r4w5Cx7oSrxSshUeIh7aT/Hq3ElrgKolqdGpIZC7XJoNEWtrSZ194J1DLzSTsdzpSX1Mz3c0EInJkzAngM/Oausz+FE1TeJMNZGkbEttjmUKEFow8G9bc31KbmVWnZtHiRHyd8IioRgRCXrVo+pXACRFQIDAQAB
+  notifyUrl: http://y79746ba.natappfree.cc/financial/management/notify
+  returnUrl: http://member.zyz.com/memberOrder.html
+  signType: RSA2
+  charset: utf-8
+  gatewayUrl: https://openapi-sandbox.dl.alipaydev.com/gateway.do
