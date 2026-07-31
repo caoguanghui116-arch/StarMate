@@ -6,13 +6,13 @@ import com.mashang.starmate.domain.vo.student.ContactInstructorVo;
 import com.mashang.starmate.domain.vo.student.MyAppointmentDtlVo;
 import com.mashang.starmate.service.manager.IAppointmentService;
 import com.mashang.starmate.service.manager.IDrivingLocationService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +32,7 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "学员端--我的预约")
+@Tag(name = "学员端--我的预约")
 @RestController
 @RequestMapping("/appointment")
 public class MyAppointmentController extends BaseController {
@@ -58,7 +58,7 @@ public class MyAppointmentController extends BaseController {
      * 业务逻辑: 根据当前登录用户查询其所有预约记录，支持按状态过滤
      * </p>
      */
-    @ApiOperation(value = "查询我所有预约", notes = "可以根据预约状态进行查询")
+    @Operation(summary = "查询我所有预约")
     @GetMapping("my/all")
     public R<List<MyAppointmentDtlVo>> getMyAllAppointment(String status){
         return R.ok(appointmentService.myAllAppointment(status));
@@ -72,9 +72,9 @@ public class MyAppointmentController extends BaseController {
      * 返回值: R 包含教练联系方式VO（电话、姓名等）
      * </p>
      */
-    @ApiOperation("联系教练")
+    @Operation(summary = "联系教练")
     @GetMapping("/contact/instructor/{appointmentId}")
-    @ApiImplicitParam(name = "appointmentId", value = "预约id")
+    @Parameter(name = "appointmentId", description = "预约id")
     public R<ContactInstructorVo> getContactInstructor(@PathVariable Long appointmentId){
         return R.ok(appointmentService.getContactInstructor(appointmentId));
     }
@@ -88,9 +88,9 @@ public class MyAppointmentController extends BaseController {
      * 业务逻辑: 将指定预约的状态更新为"已取消"
      * </p>
      */
-    @ApiOperation("取消预约")
+    @Operation(summary = "取消预约")
     @DeleteMapping("/{appointmentId}")
-    @ApiImplicitParam(name = "appointmentId", value = "预约id")
+    @Parameter(name = "appointmentId", description = "预约id")
     public R deleteAppointment(@PathVariable Long appointmentId) {
         return toR(appointmentService.deleteAppointment(appointmentId));
     }
@@ -103,7 +103,7 @@ public class MyAppointmentController extends BaseController {
      * 返回值: R 评价结果
      * </p>
      */
-    @ApiOperation("评价教练")
+    @Operation(summary = "评价教练")
     @PostMapping("/create/rating")
     public R createRating(@RequestBody @Validated AddRating addRating) {
         return toR(appointmentService.createRating(addRating));

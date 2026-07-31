@@ -1,7 +1,6 @@
 package com.mashang.starmate.service.impl.student;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -18,18 +17,18 @@ import lombok.Data;
  * @author StarMate
  */
 @Data
-@ApiModel("本周预约高峰返回参数")
+@Schema(description = "本周预约高峰返回参数")
 public class AppointmentPeakVO {
 
     /** 星期标识，如：周一、周二、周三... */
-    @ApiModelProperty("周几")
+    @Schema(description = "周几")
     private String week;
 
     /** 时间段描述，格式：HH:mm-HH:mm，如：09:00-11:00 */
-    @ApiModelProperty("时间段(例如09:00-11:00)")
+    @Schema(description = "时间段(例如09:00-11:00)")
     private String timeRange;
 
     /** 该时段内的预约次数 */
-    @ApiModelProperty("预约次数")
+    @Schema(description = "预约次数")
     private Integer count;
 }

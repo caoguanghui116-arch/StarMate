@@ -11,12 +11,12 @@ import com.mashang.starmate.service.manager.IBillRecordService;
 import com.mashang.starmate.service.manager.INoticeService;
 import com.mashang.starmate.service.student.IStudentService;
 import com.mashang.starmate.common.constant.NoticeConstants;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -38,7 +38,7 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "首页")
+@Tag(name = "首页")
 @RestController
 @RequestMapping("/home")
 public class ManagerHomePageController extends BaseController {
@@ -84,7 +84,7 @@ public class ManagerHomePageController extends BaseController {
      *   3. 封装为统一的数据概览VO返回
      * </p>
      */
-    @ApiOperation("管理端----数据概览")
+    @Operation(summary = "管理端----数据概览")
     @GetMapping("/manager/overview")
     public R<ManagerDataOverviewDtlVo> managerDataOverview(){
         // 当前的学员总人数

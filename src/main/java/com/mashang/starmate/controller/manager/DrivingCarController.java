@@ -9,14 +9,14 @@ import com.mashang.starmate.domain.param.manager.update.DrivingCarUpdate;
 import com.mashang.starmate.domain.vo.manager.DrivingCarListVo;
 import com.mashang.starmate.domain.vo.manager.DrivingPayRecordVo;
 import com.mashang.starmate.service.manager.IDrivingCarService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.page.PageQuery;
 import com.mashang.starmate.common.page.TableDataInfo;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,7 +39,7 @@ import java.util.Objects;
  */
 @Slf4j
 @RestController
-@Api(tags = "管理端--车辆管理")
+@Tag(name = "管理端--车辆管理")
 @RequestMapping("/drivingCarManager")
 public class DrivingCarController extends BaseController {
 
@@ -58,7 +58,7 @@ public class DrivingCarController extends BaseController {
      * </p>
      */
     @GetMapping("/drivingCarList")
-    @ApiOperation("查询车辆列表")
+    @Operation(summary = "查询车辆列表")
     public TableDataInfo<DrivingCarListVo> getDrivingCarList(PageQuery pageQuery) {
         Page<DrivingCarListVo> objectPage = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         Page<DrivingCarListVo> drivingCarByPage = drivingCarService.getDrivingCarByPage(objectPage);
@@ -74,7 +74,7 @@ public class DrivingCarController extends BaseController {
      * </p>
      */
     @GetMapping("/getStats")
-    @ApiOperation("查询所有车辆状态")
+    @Operation(summary = "查询所有车辆状态")
     public Map<String,Object> getCarStats(){
         return drivingCarService.getCarStats();
     }
@@ -90,7 +90,7 @@ public class DrivingCarController extends BaseController {
      * </p>
      */
     @GetMapping("/getCarList")
-    @ApiOperation("查询车辆")
+    @Operation(summary = "查询车辆")
     public TableDataInfo<DrivingCar> getCarList(DrivingCarQuery  drivingCarQuery,PageQuery pageQuery) {
         Page<DrivingCar> list = drivingCarService.selectList(drivingCarQuery,pageQuery);
         if (Objects.nonNull(list)) {
@@ -109,7 +109,7 @@ public class DrivingCarController extends BaseController {
      * </p>
      */
     @GetMapping("/getCarOne")
-    @ApiOperation("查询车辆详情")
+    @Operation(summary = "查询车辆详情")
     public R getOneCar(Long carId) {
         // 校验车辆ID不能为空
         if (Objects.isNull(carId)) {
@@ -127,7 +127,7 @@ public class DrivingCarController extends BaseController {
      * </p>
      */
     @PostMapping("/createCar")
-    @ApiOperation("新增车辆")
+    @Operation(summary = "新增车辆")
     public R createCar(DrivingCarCreate create) {
         DrivingCarListVo vo = drivingCarService.insertCar(create);
         if (Objects.isNull(vo)) {
@@ -145,7 +145,7 @@ public class DrivingCarController extends BaseController {
      * </p>
      */
     @PutMapping
-    @ApiOperation("修改车辆")
+    @Operation(summary = "修改车辆")
     public R updateCar(DrivingCarUpdate update) {
         DrivingCarListVo drivingCarListVo = drivingCarService.updateCar(update);
         if (Objects.isNull(drivingCarListVo)) {
@@ -166,7 +166,7 @@ public class DrivingCarController extends BaseController {
      * </p>
      */
     @GetMapping
-    @ApiOperation("查询车辆维修/保养记录")
+    @Operation(summary = "查询车辆维修/保养记录")
     public TableDataInfo<DrivingPayRecordVo> getCar(Long carId,PageQuery pageQuery) {
         // 校验车辆ID存在
         if (Objects.isNull(carId)) {

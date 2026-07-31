@@ -1,6 +1,6 @@
 package com.mashang.starmate.domain.vo.manager;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -16,22 +16,22 @@ import lombok.Data;
 @Data
 public class DrivingCoahTimeAndInstructorDtlVo {
     /** 教练ID */
-    @ApiModelProperty(value = "教练ID")
+    @Schema(description = "教练ID")
     private Long instructorId;
 
     /** 教练姓名 */
-    @ApiModelProperty(value = "教练名字")
+    @Schema(description = "教练名字")
     private String instructorName;
 
     /** 教练擅长的教学科目 */
-    @ApiModelProperty(value = "擅长科目")
+    @Schema(description = "擅长科目")
     private String goodSubject;
 
     /** 教练综合评分 */
-    @ApiModelProperty(value = "教练评分")
+    @Schema(description = "教练评分")
     private Double score;
 
     /** 该教练当天已被预约的学员人数 */
-    @ApiModelProperty(value = "当天已预约人数")
+    @Schema(description = "当天已预约人数")
     private String person;
 }

@@ -7,12 +7,12 @@ import com.mashang.starmate.domain.param.student.create.DrivingContentCreate;
 import com.mashang.starmate.domain.param.student.update.DrivingContentUpdate;
 import com.mashang.starmate.mapping.student.DrivingContentMapping;
 import com.mashang.starmate.service.student.IDrivingContentService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.*;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "学员端--学习小节管理")
+@Tag(name = "学员端--学习小节管理")
 @RestController
 @RequestMapping("/drivingContent")
 public class DrivingContentController extends BaseController {
@@ -48,7 +48,7 @@ public class DrivingContentController extends BaseController {
      * 返回值: R 创建结果
      * </p>
      */
-    @ApiOperation("新增学习小节")
+    @Operation(summary = "新增学习小节")
     @PostMapping("/save")
     public R insert(@RequestBody DrivingContentCreate create){
         int i = drivingContentService.insertContent(create);
@@ -64,7 +64,7 @@ public class DrivingContentController extends BaseController {
      * 业务逻辑: 修改前检查新名称是否与其他小节冲突（排除自身）
      * </p>
      */
-    @ApiOperation("修改学习小节")
+    @Operation(summary = "修改学习小节")
     @PutMapping("/update")
     public R update(@RequestBody DrivingContentUpdate drivingContentUpdate){
         // 校验小节名称是否与其他记录冲突
@@ -87,7 +87,7 @@ public class DrivingContentController extends BaseController {
      * 返回值: R 删除结果
      * </p>
      */
-    @ApiOperation("删除学习小节")
+    @Operation(summary = "删除学习小节")
     @DeleteMapping("/delete/{contentId}")
     public R delete(@PathVariable Long contentId){
         boolean b = drivingContentService.removeById(contentId);

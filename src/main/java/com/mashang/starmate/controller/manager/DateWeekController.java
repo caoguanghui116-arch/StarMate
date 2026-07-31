@@ -3,15 +3,15 @@ package com.mashang.starmate.controller.manager;
 
 import com.mashang.starmate.domain.vo.manager.DayWeekVO;
 
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 
 import com.mashang.starmate.common.vo.R;
 
 import lombok.extern.slf4j.Slf4j;
 
-import io.swagger.annotations.Api;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
 
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -48,7 +48,7 @@ import java.util.regex.Pattern;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "管理端-个人信息时间")
+@Tag(name = "管理端-个人信息时间")
 @RestController
 public class DateWeekController extends BaseController {
 
@@ -87,7 +87,7 @@ public class DateWeekController extends BaseController {
      * @param dateStr 日期字符串，格式如：2026年1月、2026年12月
      * @return 通用响应结果，包含该月所有日期-星期名称列表
      */
-    @ApiOperation("日期对应星期")
+    @Operation(summary = "日期对应星期")
     @GetMapping("/api/date/month-week")
     public R<List<DayWeekVO>> getMonthDayWeek(@RequestParam String dateStr) {
         // ========== 第一步：参数非空校验 ==========

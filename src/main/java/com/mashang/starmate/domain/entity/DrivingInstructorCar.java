@@ -2,7 +2,7 @@ package com.mashang.starmate.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -25,7 +25,7 @@ public class DrivingInstructorCar {
      * Swagger：hidden = true — 接口文档中隐藏
      */
     @TableId(type = IdType.AUTO)
-    @ApiModelProperty(value = "车辆ID", hidden = true)
+    @Schema(description = "车辆ID", hidden = true)
     private Long carId;
 
     /**
@@ -33,35 +33,35 @@ public class DrivingInstructorCar {
      * 关联教练表(driving_instructor)，标识车辆分配的教练
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(value = "教练ID", hidden = true)
+    @Schema(description = "教练ID", hidden = true)
     private Long instructorId;
 
     /**
      * 车辆名称
      * 必填。车辆的显示名称
      */
-    @ApiModelProperty(value = "车辆名字", required = true)
+    @Schema(description = "车辆名字", required = true)
     private String carName;
 
     /**
      * 购买日期
      * 车辆的购入日期
      */
-    @ApiModelProperty(value = "购买日期")
+    @Schema(description = "购买日期")
     private Date buyDate;
 
     /**
      * 车牌号
      * 必填。车辆的注册牌照号码
      */
-    @ApiModelProperty(value = "车牌号", required = true)
+    @Schema(description = "车牌号", required = true)
     private String plateNumber;
 
     /**
      * 车辆类型
      * 如：小型汽车(C1/C2)、大型货车(B2)等
      */
-    @ApiModelProperty(value = "车辆类型")
+    @Schema(description = "车辆类型")
     private String carType;
 
     /**
@@ -70,7 +70,7 @@ public class DrivingInstructorCar {
      * 默认值：0
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(value = "车辆状态", hidden = true)
+    @Schema(description = "车辆状态", hidden = true)
     private String status;
 
     /**
@@ -79,6 +79,6 @@ public class DrivingInstructorCar {
      * 默认值：0
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(value = "删除标志", hidden = true)
+    @Schema(description = "删除标志", hidden = true)
     private String delFlag;
 }

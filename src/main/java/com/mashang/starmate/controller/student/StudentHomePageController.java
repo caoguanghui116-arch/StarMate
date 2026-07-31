@@ -5,13 +5,13 @@ import com.mashang.starmate.domain.vo.student.StudentDataOverviewDtlVo;
 import com.mashang.starmate.domain.vo.student.StudentDataOverviewNoticeDtlVo;
 import com.mashang.starmate.service.manager.INoticeService;
 import com.mashang.starmate.service.student.IStudentService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.utils.SecurityUtils;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,10 +32,11 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "首页")
+@Tag(name = "首页")
 @RestController
 @RequestMapping("/home")
-public class StudentHomePageController extends BaseController {
+public class
+StudentHomePageController extends BaseController {
 
     /**
      * 通知公告服务（查询面向学员的系统公告）
@@ -65,7 +66,7 @@ public class StudentHomePageController extends BaseController {
      *   5. 封装为统一的数据概览VO返回
      * </p>
      */
-    @ApiOperation("学员端----数据概览")
+    @Operation(summary = "学员端----数据概览")
     @GetMapping("/student/overview")
     public R studentDataOverview() {
         // 获取当前登录用户ID

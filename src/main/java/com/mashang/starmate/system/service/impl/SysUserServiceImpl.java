@@ -1,13 +1,22 @@
 package com.mashang.starmate.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.mashang.starmate.common.utils.JWTUtil;
+import com.mashang.starmate.common.utils.RedisUtil;
+import com.mashang.starmate.common.vo.AjaxResult;
 import com.mashang.starmate.domain.entity.MySysUser;
 import com.mashang.starmate.domain.entity.SysUser;
+import com.mashang.starmate.common.utils.LoginUser;
+import com.mashang.starmate.domain.param.manager.query.LoginUserQuery;
 import com.mashang.starmate.mapper.manager.MySysUserMapper;
 import com.mashang.starmate.system.service.ISysUserService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import java.util.Objects;
 
 /**
  * 系统用户服务实现类
@@ -42,6 +51,12 @@ public class SysUserServiceImpl implements ISysUserService {
     @Autowired
     private MySysUserMapper mySysUserMapper;
 
+    @Autowired
+    private RedisUtil redisUtil;
+
+    /** Spring Security 认证管理器，负责协调认证提供者完成用户身份验证 */
+    @Autowired
+    private AuthenticationManager authenticationManager;
     /**
      * 根据邮箱查询用户
      *
@@ -107,6 +122,43 @@ public class SysUserServiceImpl implements ISysUserService {
         MySysUser mySysUser = mySysUserMapper.selectById(userId);
         // 将数据库实体转换为业务领域实体后返回
         return convertToSysUser(mySysUser);
+    }
+
+    @Override
+    public AjaxResult login(LoginUserQuery user) {
+        // 第1步：构建未认证的 Authentication 令牌
+        // UsernamePasswordAuthenticationToken 的两个参数分别为用户名和密码
+        UsernamePasswordAuthenticationToken token =
+                new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword());
+
+        // 第2步：委托 AuthenticationManager 执行认证
+        // authenticate() 内部调用链：
+        //   AuthenticationManager → DaoAuthenticationProvider →
+        //     1) UserDetailsServiceImpl.loadUserByUsername() 查用户
+        //     2) BCryptPasswordEncoder.matches() 比对密码
+        //     3) 认证通过 → 返回已认证的 Authentication
+        Authentication authenticate = authenticationManager.authenticate(token);
+
+        // 第2.5步：认证结果校验（理论上 authenticate 失败会直接抛异常，此处为防御性编程）
+        if (Objects.isNull(authenticate)) {
+            throw new RuntimeException("认证失败");
+        }
+
+        // 第3步：从认证主体中获取 LoginUser（包含完整的用户信息和权限列表）
+        LoginUser loginUser = (LoginUser) authenticate.getPrincipal();
+
+        // 第4步：签发 JWT 令牌
+        // JWT 中包含 userId、username 等字段，由 Gateway 解析并校验
+        String jwtToken = JWTUtil.createToken(loginUser.getUser());
+
+        // 第5步：将用户会话信息写入 Redis
+        // Key 格式: user:{userId}，Value: LoginUser 的 JSON 序列化内容
+        // 用途：
+        //   - Gateway 全局过滤器校验每个请求的登录状态
+        //   - 支持"踢人下线"功能（管理员删除 Redis 中特定用户的 Key）
+        redisUtil.setCacheObject("user:" + loginUser.getUser().getUserId(), loginUser);
+
+        return AjaxResult.success(jwtToken);
     }
 
     /**

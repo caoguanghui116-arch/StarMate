@@ -1,10 +1,10 @@
 package com.mashang.starmate.domain.param.manager.delete;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 /**
@@ -25,7 +25,7 @@ public class DrivingCoachTimeScheduleDelete {
      */
     @NotNull(message = "开始时间不能为空")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
-    @ApiModelProperty(value = "开始时间", required = true)
+    @Schema(description = "开始时间", required = true)
     private LocalDateTime startTime;
 
     /**
@@ -36,6 +36,6 @@ public class DrivingCoachTimeScheduleDelete {
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     @NotNull(message = "开始时间不能为空")
-    @ApiModelProperty(value = "结束时间", required = true)
+    @Schema(description = "结束时间", required = true)
     private LocalDateTime endTime;
 }

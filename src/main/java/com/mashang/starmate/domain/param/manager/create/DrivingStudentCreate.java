@@ -3,8 +3,7 @@ package com.mashang.starmate.domain.param.manager.create;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.mashang.starmate.domain.entity.DrivingInstructorStudent;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -17,7 +16,7 @@ import java.util.Date;
  * @author StarMate
  */
 @Data
-@ApiModel(description = "添加学员")
+@Schema(description = "添加学员")
 public class DrivingStudentCreate {
 
     /**
@@ -26,14 +25,14 @@ public class DrivingStudentCreate {
      * Swagger：hidden = true — 接口文档中隐藏
      */
     @TableId(type = IdType.AUTO)
-    @ApiModelProperty(value = "学员ID", example = "1", hidden = true)
+    @Schema(description = "学员ID", example = "1", hidden = true)
     private Long studentId;
 
     /**
      * 学员姓名
      * 必填。学员的真实姓名
      */
-    @ApiModelProperty(value = "学员姓名", required = true, example = "张三")
+    @Schema(description = "学员姓名", required = true, example = "张三")
     private String studentName;
 
     /**
@@ -41,7 +40,7 @@ public class DrivingStudentCreate {
      * 创建学员时会自动创建对应的系统用户，由系统自动填充
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(value = "关联系统用户ID", example = "1001", hidden = true)
+    @Schema(description = "关联系统用户ID", example = "1001", hidden = true)
     private Long userId;
 
     /**
@@ -49,21 +48,21 @@ public class DrivingStudentCreate {
      * 必填。关联驾照类型表(driving_driver_license_type)
      * 如：1=C1(小型汽车手动挡), 2=C2(小型汽车自动挡)
      */
-    @ApiModelProperty(value = "驾照类型ID", required = true, example = "1")
+    @Schema(description = "驾照类型ID", required = true, example = "1")
     private Long driverLicenseId;
 
     /**
      * 手机号码
      * 必填。学员的联系电话
      */
-    @ApiModelProperty(value = "手机号码", required = true, example = "13800138000")
+    @Schema(description = "手机号码", required = true, example = "13800138000")
     private String phone;
 
     /**
      * 紧急联系人电话
      * 在紧急情况下联系的备用电话号码
      */
-    @ApiModelProperty(value = "紧急联系人电话", example = "13900139000")
+    @Schema(description = "紧急联系人电话", example = "13900139000")
     private String emergencyPhone;
 
     /**
@@ -72,28 +71,28 @@ public class DrivingStudentCreate {
      * 取值范围：0=在学, 1=结业, 2=退学, 3=暂停
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(value = "学员状态", example = "0(在学)", hidden = true)
+    @Schema(description = "学员状态", example = "0(在学)", hidden = true)
     private String status;
 
     /**
      * 身份证号
      * 必填。学员的身份证号码
      */
-    @ApiModelProperty(value = "身份证号", required = true, example = "110101199001011234")
+    @Schema(description = "身份证号", required = true, example = "110101199001011234")
     private String idNumber;
 
     /**
      * 身份证正面照片URL
      * 学员身份证正面（人像面）的照片路径
      */
-    @ApiModelProperty(value = "身份证正面照片URL", example = "/upload/id/front/xxx.jpg")
+    @Schema(description = "身份证正面照片URL", example = "/upload/id/front/xxx.jpg")
     private String idNumberFront;
 
     /**
      * 身份证背面照片URL
      * 学员身份证背面（国徽面）的照片路径
      */
-    @ApiModelProperty(value = "身份证背面照片URL", example = "/upload/id/back/xxx.jpg")
+    @Schema(description = "身份证背面照片URL", example = "/upload/id/back/xxx.jpg")
     private String idNumberBack;
 
     /**
@@ -102,7 +101,7 @@ public class DrivingStudentCreate {
      * 取值范围：0=正常（未删除）, 2=已删除
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(value = "删除标志(0-未删除 2-已删除)", example = "0", hidden = true)
+    @Schema(description = "删除标志(0-未删除 2-已删除)", example = "0", hidden = true)
     private String delFlag;
 
     /**
@@ -110,7 +109,7 @@ public class DrivingStudentCreate {
      * 由系统自动填充当前时间
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(value = "创建时间", example = "2024-01-15 10:30:00", hidden = true)
+    @Schema(description = "创建时间", example = "2024-01-15 10:30:00", hidden = true)
     private Date createTime;
 
     /**
@@ -118,6 +117,6 @@ public class DrivingStudentCreate {
      * 可选。创建学员时同时分配教练
      * 包含教练ID、科目ID等关联信息
      */
-    @ApiModelProperty(value = "教练学员表")
+    @Schema(description = "教练学员表")
     private DrivingInstructorStudent drivingInstructorStudent;
 }

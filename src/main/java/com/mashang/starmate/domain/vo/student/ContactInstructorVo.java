@@ -1,6 +1,6 @@
 package com.mashang.starmate.domain.vo.student;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -16,14 +16,14 @@ import lombok.Data;
 @Data
 public class ContactInstructorVo {
     /** 教练ID */
-    @ApiModelProperty("教练id")
+    @Schema(description = "教练id")
     private Long instructorId;
 
     /** 教练姓名 */
-    @ApiModelProperty("教练名称")
+    @Schema(description = "教练名称")
     private String instructorName;
 
     /** 教练联系电话 */
-    @ApiModelProperty("教练联系方式")
+    @Schema(description = "教练联系方式")
     private String phone;
 }

@@ -16,23 +16,23 @@ import com.mashang.starmate.domain.vo.manager.DrivingGroupMonthVo;
 import com.mashang.starmate.service.manager.IDrivingBillRecordService;
 import com.mashang.starmate.service.student.IPayService;
 import com.mashang.starmate.common.annotation.Log;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.page.PageQuery;
 import com.mashang.starmate.common.page.TableDataInfo;
 import com.mashang.starmate.common.enums.BusinessType;
 import com.mashang.starmate.common.utils.poi.ExcelUtil;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -54,7 +54,7 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "管理端--财务管理")
+@Tag(name = "管理端--财务管理")
 @RestController
 @RequestMapping("/drivingBillRecord")
 public class DrivingBillRecordController extends BaseController {
@@ -81,7 +81,7 @@ public class DrivingBillRecordController extends BaseController {
      * 返回值: TableDataInfo 分页数据，包含账单记录列表和总数
      * </p>
      */
-    @ApiOperation("分页查询财务信息")
+    @Operation(summary = "分页查询财务信息")
     @GetMapping("/list")
     public TableDataInfo<List<DrivingBillRecordListVo>> select(@Validated PageQuery pageQuery,
                                                                @Validated DrivingBillRecordQuery drivingBillRecordQuery) {
@@ -98,9 +98,9 @@ public class DrivingBillRecordController extends BaseController {
      * 返回值: DrivingBillYearMessageVo 年度财务报表（包含各月汇总、总收入、总支出等）
      * </p>
      */
-    @ApiOperation("年度财务汇总")
+    @Operation(summary = "年度财务汇总")
     @GetMapping("/year/queryAll")
-    public R<DrivingBillYearMessageVo> queryAll(@ApiParam("查询年度财务的时间") @RequestParam String year) {
+    public R<DrivingBillYearMessageVo> queryAll(@Parameter(description = "查询年度财务的时间") @RequestParam String year) {
         DrivingBillYearMessageVo drivingBillYearMessageVo = drivingBillRecordService.queryAll(year);
         if (drivingBillYearMessageVo != null) {
             return R.ok(drivingBillYearMessageVo);
@@ -119,7 +119,7 @@ public class DrivingBillRecordController extends BaseController {
      * 业务逻辑: 查询年度汇总数据后使用ExcelUtil导出
      * </p>
      */
-    @ApiOperation("年度财务汇总Excel")
+    @Operation(summary = "年度财务汇总Excel")
     @Log(title = "年度财务汇总", businessType = BusinessType.EXPORT)
     @GetMapping("/exportYear")
     public void exportYear(HttpServletResponse response, @RequestParam String year) throws IOException {
@@ -138,7 +138,7 @@ public class DrivingBillRecordController extends BaseController {
      * 返回值: DrivingBillMonthMessageVo 月度财务报表
      * </p>
      */
-    @ApiOperation("月度财务报表")
+    @Operation(summary = "月度财务报表")
     @GetMapping("/month/query")
     public R<DrivingBillMonthMessageVo> query(@RequestParam String yearAndMonth) {
         DrivingBillMonthMessageVo drivingBillMonthMessageVo = drivingBillRecordService.queryMonthAll(yearAndMonth);
@@ -158,7 +158,7 @@ public class DrivingBillRecordController extends BaseController {
      *   - yearAndMonth: 年月标识（如"2026-01"）
      * </p>
      */
-    @ApiOperation("月度财务报表excel")
+    @Operation(summary = "月度财务报表excel")
     @Log(title = "月度财务报表", businessType = BusinessType.EXPORT)
     @GetMapping("/exportMonth")
     public void exportMonth(HttpServletResponse response, @RequestParam String yearAndMonth) throws IOException {
@@ -177,7 +177,7 @@ public class DrivingBillRecordController extends BaseController {
      * 业务逻辑: 查询所有账单记录，以当前日期为文件名导出
      * </p>
      */
-    @ApiOperation("财务报表")
+    @Operation(summary = "财务报表")
     @Log(title = "财务报表", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
     public void export(HttpServletResponse response) throws IOException {
@@ -198,7 +198,7 @@ public class DrivingBillRecordController extends BaseController {
      * 业务逻辑: 按月份汇总指定年份的收入数据，用于折线图展示
      * </p>
      */
-    @ApiOperation("每月的收入查询")
+    @Operation(summary = "每月的收入查询")
     @GetMapping("/income/trend")
     public TableDataInfo<List<DrivingGroupMonthVo>> queryIncomeTrend(@RequestParam String year) {
         List<DrivingGroupMonthVo> trendList = drivingBillRecordService.queryIncomeTrendByYear(year);
@@ -214,7 +214,7 @@ public class DrivingBillRecordController extends BaseController {
      * 业务逻辑: 查询账单状态为"0"（未入账）的支付记录，按创建时间倒序排列
      * </p>
      */
-    @ApiOperation("查询支付记录")
+    @Operation(summary = "查询支付记录")
     @GetMapping("select/pay")
     public TableDataInfo<DrivingPay> select(@Validated PageQuery pageQuery) {
         Page<DrivingPay> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
@@ -237,7 +237,7 @@ public class DrivingBillRecordController extends BaseController {
      * 业务逻辑: 最多导出10000条账单记录
      * </p>
      */
-    @ApiOperation("导出账单记录Excel")
+    @Operation(summary = "导出账单记录Excel")
     @Log(title = "账单记录导出", businessType = BusinessType.EXPORT)
     @GetMapping("/exportRecord")
     public void exportRecord(HttpServletResponse response,
@@ -263,7 +263,7 @@ public class DrivingBillRecordController extends BaseController {
      * 业务逻辑: 查询未入账（billStatus=0）的支付记录，最多10000条，导出为Excel
      * </p>
      */
-    @ApiOperation("导出支付记录Excel")
+    @Operation(summary = "导出支付记录Excel")
     @Log(title = "支付记录导出", businessType = BusinessType.EXPORT)
     @GetMapping("/exportPay")
     public void exportPay(HttpServletResponse response) {
@@ -292,7 +292,7 @@ public class DrivingBillRecordController extends BaseController {
      * </p>
      */
     @PostMapping("/save/{payId}")
-    @ApiOperation("添加账单记录")
+    @Operation(summary = "添加账单记录")
     public R save(@PathVariable Long payId) {
         int i = drivingBillRecordService.saveDrivingBillRecord(payId);
         return toR(i);

@@ -1,16 +1,16 @@
 
 package com.mashang.starmate.controller.student;
 
+import com.mashang.starmate.common.utils.LoginUser;
 import com.mashang.starmate.common.vo.AjaxResult;
 import com.mashang.starmate.domain.entity.SysUser;
-import com.mashang.starmate.domain.model.LoginUser;
 import com.mashang.starmate.common.utils.StringUtils;
 import com.mashang.starmate.framework.web.service.TokenService;
 import com.mashang.starmate.system.service.ISysUserService;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -21,8 +21,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.mail.MessagingException;
-import javax.mail.internet.MimeMessage;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
 import java.io.UnsupportedEncodingException;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
@@ -39,7 +39,7 @@ import java.util.concurrent.TimeUnit;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "学员登录管理")
+@Tag(name = "学员登录管理")
 @RestController
 @RequestMapping("/student")
 public class StudentEmailLoginController {
@@ -90,7 +90,7 @@ public class StudentEmailLoginController {
      *   7. 发送失败时清理Redis中的验证码和锁
      * </p>
      */
-    @ApiOperation("发送验证码")
+    @Operation(summary = "发送验证码")
     @PostMapping("/sendEmailCode")
     public AjaxResult sendEmailCode(@RequestParam String email) {
         // 1. 校验邮箱不能为空
@@ -160,7 +160,7 @@ public class StudentEmailLoginController {
      *   8. 登录成功后删除验证码（防止重复使用）
      * </p>
      */
-    @ApiOperation("邮箱验证码登录")
+    @Operation(summary = "邮箱验证码登录")
     @PostMapping("/emailLogin")
     public AjaxResult emailLogin(@RequestParam String email, @RequestParam String code) {
         // 1. 校验参数
@@ -190,9 +190,7 @@ public class StudentEmailLoginController {
         }
 
         // 5. 生成JWT Token
-        LoginUser loginUser = new LoginUser();
-        loginUser.setUserId(user.getUserId());
-        loginUser.setUser(user);
+        LoginUser loginUser = new LoginUser(user);
         String token = tokenService.createToken(loginUser);
 
         // 6. 验证成功，删除验证码（防止重复使用）

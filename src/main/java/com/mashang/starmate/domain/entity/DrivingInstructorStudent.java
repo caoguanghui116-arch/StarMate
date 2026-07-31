@@ -1,6 +1,6 @@
 package com.mashang.starmate.domain.entity;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -18,7 +18,7 @@ public class DrivingInstructorStudent {
      * 教练ID
      * 关联教练表(driving_instructor)，标识被分配的教练
      */
-    @ApiModelProperty(value = "教练ID")
+    @Schema(description = "教练ID")
     private Long instructorId;
 
     /**
@@ -26,7 +26,7 @@ public class DrivingInstructorStudent {
      * 关联学员表(driving_student)，标识被分配的学员
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(hidden = true)
+    @Schema(hidden = true)
     private Long studentId;
 
     /**
@@ -35,7 +35,7 @@ public class DrivingInstructorStudent {
      * 默认值：0
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(hidden = true)
+    @Schema(hidden = true)
     private String delFlag;
 
     /**
@@ -43,6 +43,6 @@ public class DrivingInstructorStudent {
      * 关联科目表(driving_subject)，标识学员跟随该教练学习的科目
      * 如：科目一(理论)、科目二(场地)、科目三(路考)、科目四(安全文明)
      */
-    @ApiModelProperty(value = "科目ID")
+    @Schema(description = "科目ID")
     private Long subjectId;
 }

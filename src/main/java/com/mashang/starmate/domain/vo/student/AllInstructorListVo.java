@@ -1,7 +1,6 @@
 package com.mashang.starmate.domain.vo.student;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -15,27 +14,27 @@ import lombok.Data;
  * @author StarMate
  */
 @Data
-@ApiModel("所有教练信息响应参数")
+@Schema(description = "所有教练信息响应参数")
 public class AllInstructorListVo {
 
     /** 教练ID */
-    @ApiModelProperty("教练id")
+    @Schema(description = "教练id")
     private Long instructorId;
 
     /** 教练姓名 */
-    @ApiModelProperty("教练名称")
+    @Schema(description = "教练名称")
     private String instructorName;
 
     /** 教练的教学经验年限 */
-    @ApiModelProperty("教学经验")
+    @Schema(description = "教学经验")
     private String teachingYears;
 
     /** 教练擅长的教学科目 */
-    @ApiModelProperty("擅长科目")
+    @Schema(description = "擅长科目")
     private String goodSubject;
 
     /** 教练头像URL */
-    @ApiModelProperty("教练头像")
+    @Schema(description = "教练头像")
     private String photo;
 
 }

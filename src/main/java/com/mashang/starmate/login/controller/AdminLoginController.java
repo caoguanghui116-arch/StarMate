@@ -2,13 +2,13 @@ package com.mashang.starmate.login.controller;
 
 import com.mashang.starmate.common.vo.AjaxResult;
 import com.mashang.starmate.domain.entity.SysUser;
-import com.mashang.starmate.domain.model.LoginUser;
+import com.mashang.starmate.common.utils.LoginUser;
 import com.mashang.starmate.common.utils.SecurityUtils;
 import com.mashang.starmate.common.utils.StringUtils;
 import com.mashang.starmate.framework.web.service.TokenService;
 import com.mashang.starmate.system.service.ISysUserService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -16,8 +16,8 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.web.bind.annotation.*;
 
-import javax.mail.MessagingException;
-import javax.mail.internet.MimeMessage;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
 import java.io.UnsupportedEncodingException;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
@@ -59,7 +59,7 @@ import java.util.concurrent.TimeUnit;
  *
  * @author StarMate
  */
-@Api(tags = "管理员登录管理")                         // Swagger API文档分组标签
+@Tag(name = "管理员登录管理")                         // Swagger API文档分组标签
 @RestController                                       // 标识为 REST 控制器（@Controller + @ResponseBody）
 @RequestMapping("/admin")                             // 统一路径前缀，所有接口均以 /admin 开头
 public class AdminLoginController {
@@ -130,7 +130,7 @@ public class AdminLoginController {
      * @param email 管理员邮箱地址
      * @return AjaxResult：成功返回 "验证码已发送至您的邮箱，请查收"，失败返回具体错误原因
      */
-    @ApiOperation("发送管理员验证码")
+    @Operation(summary = "发送管理员验证码")
     @PostMapping("/sendEmailCode")
     public AjaxResult sendEmailCode(@RequestParam String email) {
         // 参数校验：邮箱必填
@@ -199,7 +199,7 @@ public class AdminLoginController {
      * @param code  用户输入的6位验证码
      * @return AjaxResult：成功时包含 token、userId、userName、nickName
      */
-    @ApiOperation("管理员邮箱验证码登录")
+    @Operation(summary = "管理员邮箱验证码登录")
     @PostMapping("/emailLogin")
     public AjaxResult emailLogin(@RequestParam String email, @RequestParam String code) {
         // 参数校验：邮箱和验证码均不能为空
@@ -267,7 +267,7 @@ public class AdminLoginController {
      * @param password 管理员密码（明文，需通过HTTPS传输）
      * @return AjaxResult：成功时包含 token、userId、userName、nickName
      */
-    @ApiOperation("管理员账号密码登录")
+    @Operation(summary = "管理员账号密码登录")
     @PostMapping("/login")
     public AjaxResult login(@RequestParam String userName, @RequestParam String password) {
         // 参数校验：用户名和密码均不能为空
@@ -300,10 +300,7 @@ public class AdminLoginController {
         }
 
         // ----- 创建登录用户模型并生成Token -----
-        LoginUser loginUser = new LoginUser();
-        loginUser.setUserId(user.getUserId());      // 用户ID
-        loginUser.setUser(user);                     // 完整的用户信息实体
-        loginUser.setUsername(user.getUserName());   // 登录用户名
+        LoginUser loginUser = new LoginUser(user);
         String token = tokenService.createToken(loginUser);  // 调用TokenService生成UUID Token并存入Redis
 
         // ----- 构建并返回登录成功响应 -----
@@ -319,7 +316,7 @@ public class AdminLoginController {
     /**
      * 管理员登出
      *
-     * <p>从请求头的 Authorization 字段获取 Token，调用 TokenService 删除 Redis 中的 Token 记录，
+     * <p>从请求头的 Authentication 字段获取 Token，调用 TokenService 删除 Redis 中的 Token 记录，
      * 并清除 SecurityUtils 中的 ThreadLocal 安全上下文。
      *
      * <p>Token 参数标记为 required = false，即使不传 Token 也能正常返回"登出成功"，
@@ -331,12 +328,12 @@ public class AdminLoginController {
      *   <li>当前线程的 SecurityUtils 上下文被清除，避免 ThreadLocal 内存泄漏</li>
      * </ul>
      *
-     * @param token 当前登录令牌，从 HTTP 请求头 Authorization 字段提取，允许为空
+     * @param token 当前登录令牌，从 HTTP 请求头 Authentication 字段提取，允许为空
      * @return AjaxResult：始终返回"登出成功"
      */
-    @ApiOperation("管理员登出")
+    @Operation(summary = "管理员登出")
     @PostMapping("/logout")
-    public AjaxResult logout(@RequestHeader(value = "Authorization", required = false) String token) {
+    public AjaxResult logout(@RequestHeader(value = "Authentication", required = false) String token) {
         // Token非空时才执行删除操作（Token可能已过期，或请求头未携带）
         if (StringUtils.isNotEmpty(token)) {
             // 从Redis中删除Token，使其立即失效
@@ -366,10 +363,7 @@ public class AdminLoginController {
      */
     private AjaxResult buildLoginResponse(SysUser user, String codeKey) {
         // 创建登录用户模型
-        LoginUser loginUser = new LoginUser();
-        loginUser.setUserId(user.getUserId());      // 用户ID
-        loginUser.setUser(user);                     // 完整的用户信息实体
-        loginUser.setUsername(user.getUserName());   // 登录用户名
+        LoginUser loginUser = new LoginUser(user);
         // 调用TokenService生成UUID Token并存入Redis
         String token = tokenService.createToken(loginUser);
 

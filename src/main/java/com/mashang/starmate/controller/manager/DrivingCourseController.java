@@ -24,7 +24,7 @@ import com.mashang.starmate.service.manager.IDrivingChapterService;
 import com.mashang.starmate.service.manager.IDrivingCourseService;
 import com.mashang.starmate.service.manager.IDrivingSectionService;
 import com.mashang.starmate.common.annotation.Log;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.page.PageQuery;
 import com.mashang.starmate.common.page.TableDataInfo;
@@ -32,15 +32,15 @@ import com.mashang.starmate.common.enums.BusinessType;
 import com.mashang.starmate.common.utils.StringUtils;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,10 +57,11 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "管理端--课程管理")
+@Tag(name = "管理端--课程管理")
 @RestController
 @RequestMapping("/drivingCourse")
 public class DrivingCourseController extends BaseController {
+
 
     /**
      * 课程服务（课程CRUD操作）
@@ -94,7 +95,7 @@ public class DrivingCourseController extends BaseController {
      * </p>
      */
     @GetMapping("/list")
-    @ApiOperation("分页查询课程列表")
+    @Operation(summary = "分页查询课程列表")
     public TableDataInfo<List<DrivingCourseListVo>> list(@Validated PageQuery pageQuery,
                                                          DrivingCourseQuery drivingCourseQuery) {
         Page<DrivingCourse> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
@@ -145,7 +146,7 @@ public class DrivingCourseController extends BaseController {
      * 返回值: R 包含课程详情VO（课程信息、章列表、小节列表）
      * </p>
      */
-    @ApiOperation("查询课程详情")
+    @Operation(summary = "查询课程详情")
     @GetMapping("/dtl/{courseId}")
     public R selectById(@PathVariable Long courseId) {
         DrivingCourseDtlVo drivingCourseDtlVo = drivingCourseService.selectByCourseId(courseId);
@@ -165,7 +166,7 @@ public class DrivingCourseController extends BaseController {
      * 业务逻辑: 创建前检查课程名称是否已存在（去重）
      * </p>
      */
-    @ApiOperation("新增课程")
+    @Operation(summary = "新增课程")
     @PostMapping("/createCourse")
     public R createCourse(@RequestBody DrivingCourseCreate drivingCourseCreate) {
         DrivingCourse create = DrivingCourseMapping.INSTANCE.toCreate(drivingCourseCreate);
@@ -190,7 +191,7 @@ public class DrivingCourseController extends BaseController {
      * 业务逻辑: 修改前检查课程名称是否与其他课程冲突（排除自身）
      * </p>
      */
-    @ApiOperation("修改课程")
+    @Operation(summary = "修改课程")
     @PutMapping("/updateCourse")
     public R updateCourse(@RequestBody DrivingCourseUpdate drivingCourseUpdate) {
         DrivingCourse update = DrivingCourseMapping.INSTANCE.toUpdate(drivingCourseUpdate);
@@ -216,7 +217,7 @@ public class DrivingCourseController extends BaseController {
      * 业务逻辑: 删除前检查课程下是否存在章，有章则不允许删除（级联保护）
      * </p>
      */
-    @ApiOperation("删除课程")
+    @Operation(summary = "删除课程")
     @DeleteMapping("deleteCourseId/{courseId}")
     public R deleteCourse(@PathVariable Long courseId) {
         // 检查课程下是否存在章，防止孤儿数据
@@ -237,7 +238,7 @@ public class DrivingCourseController extends BaseController {
      * 返回值: R 包含理论课程总数（type=0）
      * </p>
      */
-    @ApiOperation("统计理论课程")
+    @Operation(summary = "统计理论课程")
     @GetMapping("/theoreticalCourses/count")
     public R theoreticalCourses(){
         LambdaQueryWrapper<DrivingCourse> theoreticalCourses = new LambdaQueryWrapper<>();
@@ -259,7 +260,7 @@ public class DrivingCourseController extends BaseController {
      * 返回值: R 包含实操课程总数（type=1）
      * </p>
      */
-    @ApiOperation("统计实操课程")
+    @Operation(summary = "统计实操课程")
     @GetMapping("/practicalCourses/count")
     public R practicalCourses() {
         LambdaQueryWrapper<DrivingCourse> practicalCourses = new LambdaQueryWrapper<>();
@@ -281,7 +282,7 @@ public class DrivingCourseController extends BaseController {
      * 返回值: R 包含进行中课程总数（status=0）
      * </p>
      */
-    @ApiOperation("统计进行中课程")
+    @Operation(summary = "统计进行中课程")
     @GetMapping("/ingCourses/count")
     public R ingCourses() {
         LambdaQueryWrapper<DrivingCourse> ingCourses = new LambdaQueryWrapper<>();
@@ -303,7 +304,7 @@ public class DrivingCourseController extends BaseController {
      * 返回值: R 包含已结束课程总数（status=2）
      * </p>
      */
-    @ApiOperation("统计已结束课程")
+    @Operation(summary = "统计已结束课程")
     @GetMapping("/overCourses/count")
     public R overCourses() {
         LambdaQueryWrapper<DrivingCourse> overCourses = new LambdaQueryWrapper<>();
@@ -327,7 +328,7 @@ public class DrivingCourseController extends BaseController {
      * 业务逻辑: 创建前检查同课程下章名称是否已存在
      * </p>
      */
-    @ApiOperation("新增章")
+    @Operation(summary = "新增章")
     @PostMapping("/createChapter")
     public R createChapter(@RequestBody DrivingChapterCreate drivingChapterCreate) {
         DrivingChapter create = DrivingChapterMapping.INSTANCE.toCreate(drivingChapterCreate);
@@ -352,7 +353,7 @@ public class DrivingCourseController extends BaseController {
      * 业务逻辑: 修改前检查同课程下章名称是否与其他章冲突（排除自身）
      * </p>
      */
-    @ApiOperation("修改章")
+    @Operation(summary = "修改章")
     @PutMapping("/updateChapter")
     public R updateChapter(@RequestBody DrivingChapterUpdate drivingChapterUpdate) {
         DrivingChapter update = DrivingChapterMapping.INSTANCE.toUpdate(drivingChapterUpdate);
@@ -380,7 +381,7 @@ public class DrivingCourseController extends BaseController {
      * 业务逻辑: 删除前检查章下是否存在小节，有小节则不允许删除（级联保护）
      * </p>
      */
-    @ApiOperation("删除章")
+    @Operation(summary = "删除章")
     @DeleteMapping("/deleteChapterId/{chapterId}")
     public R deleteChapter(@PathVariable Long chapterId) {
         // 检查章下是否存在小节
@@ -402,7 +403,7 @@ public class DrivingCourseController extends BaseController {
      * 返回值: R 创建结果
      * </p>
      */
-    @ApiOperation("新增小节")
+    @Operation(summary = "新增小节")
     @PostMapping("/createSection")
     public R createSection(@RequestBody DrivingSectionCreate drivingSectionCreate) {
         int save = drivingSectionService.insertSection(drivingSectionCreate);
@@ -417,7 +418,7 @@ public class DrivingCourseController extends BaseController {
      * 返回值: R 修改结果
      * </p>
      */
-    @ApiOperation("修改小节")
+    @Operation(summary = "修改小节")
     @PostMapping("/updateSection")
     public R createSection(@RequestBody DrivingSectionUpdate drivingSectionUpdate) {
         int updated = drivingSectionService.updateSection(drivingSectionUpdate);
@@ -432,7 +433,7 @@ public class DrivingCourseController extends BaseController {
      * 返回值: R 删除结果
      * </p>
      */
-    @ApiOperation("删除小节")
+    @Operation(summary = "删除小节")
     @DeleteMapping("deleteSectionId/{sectionId}")
     public R removeSection(@PathVariable Long sectionId){
         boolean b = drivingSectionService.removeById(sectionId);
@@ -447,7 +448,7 @@ public class DrivingCourseController extends BaseController {
      * 业务逻辑: 查询所有课程数据，转换为导出VO后使用EasyExcel导出
      * </p>
      */
-    @ApiOperation("导出课程信息Excel")
+    @Operation(summary = "导出课程信息Excel")
     @Log(title = "课程信息导出", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
     public void export(HttpServletResponse response) {

@@ -3,7 +3,7 @@ package com.mashang.starmate.domain.param.manager.create;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -24,7 +24,7 @@ public class DrivingInstructorCreate {
      * Swagger：hidden = true — 接口文档中隐藏
      */
     @TableId(type = IdType.AUTO)
-    @ApiModelProperty(value = "教练ID", hidden = true)
+    @Schema(description = "教练ID", hidden = true)
     private Long instructorId;
 
     /**
@@ -32,28 +32,28 @@ public class DrivingInstructorCreate {
      * 创建教练时会自动创建对应的系统用户，不需要前端传递
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(value = "用户ID", hidden = true)
+    @Schema(description = "用户ID", hidden = true)
     private Long userId;
 
     /**
      * 教练姓名
      * 必填。教练的真实姓名
      */
-    @ApiModelProperty(value = "教练名字", required = true)
+    @Schema(description = "教练名字", required = true)
     private String instructorName;
 
     /**
      * 教练联系电话
      * 必填。教练的手机号码
      */
-    @ApiModelProperty(value = "教练电话", required = true)
+    @Schema(description = "教练电话", required = true)
     private String phone;
 
     /**
      * 教练身份证号码
      * 必填。教练的身份证号，用于身份验证
      */
-    @ApiModelProperty(value = "教练身份证ID", required = true)
+    @Schema(description = "教练身份证ID", required = true)
     private String idNumber;
 
     /**
@@ -61,14 +61,14 @@ public class DrivingInstructorCreate {
      * 教练加入驾校的日期
      * Swagger：hidden = true — 接口文档中隐藏
      */
-    @ApiModelProperty(value = "入职时间", hidden = true)
+    @Schema(description = "入职时间", hidden = true)
     private Date entryDate;
 
     /**
      * 教学年限
      * 教练从事驾驶培训的年数，如"5年"
      */
-    @ApiModelProperty(value = "教学年限")
+    @Schema(description = "教学年限")
     private String teachingYears;
 
     /**
@@ -76,21 +76,21 @@ public class DrivingInstructorCreate {
      * 必填。教练擅长的培训科目
      * 如"科目二(场地),科目三(路考)"
      */
-    @ApiModelProperty(value = "擅长科目", required = true)
+    @Schema(description = "擅长科目", required = true)
     private String goodSubject;
 
     /**
      * 教练照片
      * 教练头像或证件照的URL路径
      */
-    @ApiModelProperty(value = "教练照片")
+    @Schema(description = "教练照片")
     private String photo;
 
     /**
      * 教练证件
      * 教练资格证书照片的URL路径
      */
-    @ApiModelProperty(value = "教练证件")
+    @Schema(description = "教练证件")
     private String certificate;
 
     /**
@@ -99,6 +99,6 @@ public class DrivingInstructorCreate {
      * 示例："1,2" 表示可以教C1和C2
      * 关联驾照类型表(driving_driver_license_type)
      */
-    @ApiModelProperty(value = "准教车型", example = "1,2")
+    @Schema(description = "准教车型", example = "1,2")
     private String driverLicenseIds;
 }

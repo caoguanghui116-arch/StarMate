@@ -16,7 +16,7 @@ import com.mashang.starmate.mapping.manager.AreaMapping;
 import com.mashang.starmate.mapping.manager.DrivingLocationMapping;
 import com.mashang.starmate.service.manager.IAreaService;
 import com.mashang.starmate.service.manager.IDrivingLocationService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.page.PageQuery;
 import com.mashang.starmate.common.page.TableDataInfo;
@@ -24,9 +24,9 @@ import com.mashang.starmate.common.utils.StringUtils;
 import com.mashang.starmate.system.service.ISysDictDataService;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -48,7 +48,7 @@ import java.util.List;
  */
 @Validated
 @Slf4j
-@Api(tags = "管理端--地点管理")
+@Tag(name = "管理端--地点管理")
 @RestController
 @RequestMapping("/drivingLocation")
 public class DrivingLocationController extends BaseController {
@@ -79,7 +79,7 @@ public class DrivingLocationController extends BaseController {
      * 返回值: R 创建结果
      * </p>
      */
-    @ApiOperation("新增地点")
+    @Operation(summary = "新增地点")
     @PostMapping("/create")
     public R create(@RequestBody DrivingLocationCreate drivingLocationCreate){
         DrivingLocation create = DrivingLocationMapping.INSTANCE.toCreate(drivingLocationCreate);
@@ -96,7 +96,7 @@ public class DrivingLocationController extends BaseController {
      * 业务逻辑: 修改前检查地点名称是否与其他地点冲突（排除自身）
      * </p>
      */
-    @ApiOperation("修改地点")
+    @Operation(summary = "修改地点")
     @PostMapping("/update")
     public R update(@RequestBody DrivingLocationUpdate drivingLocationUpdate){
         DrivingLocation create = DrivingLocationMapping.INSTANCE.toUpdate(drivingLocationUpdate);
@@ -126,7 +126,7 @@ public class DrivingLocationController extends BaseController {
      *   3. 查询已删除的记录
      * </p>
      */
-    @ApiOperation("分页查询地点")
+    @Operation(summary = "分页查询地点")
     @GetMapping("/list")
     public TableDataInfo<List<DrivingLocationListVo>> list(@Validated PageQuery pageQuery,
                                                            DrivingLocationQuery drivingLocationQuery) {
@@ -167,7 +167,7 @@ public class DrivingLocationController extends BaseController {
      * 返回值: R 删除结果
      * </p>
      */
-    @ApiOperation("删除地点")
+    @Operation(summary = "删除地点")
     @DeleteMapping("/delete/{locationId}")
     public R delete(@PathVariable Long locationId){
         boolean b = drivingLocationService.removeById(locationId);
@@ -187,7 +187,7 @@ public class DrivingLocationController extends BaseController {
      *   4. 通过字典服务转换状态码和类型码为中文名称
      * </p>
      */
-    @ApiOperation("查询地点详情")
+    @Operation(summary = "查询地点详情")
     @GetMapping("dtl/{locationId}")
     public R dtl(@PathVariable Long locationId){
         DrivingLocation byId = drivingLocationService.getById(locationId);
@@ -242,9 +242,9 @@ public class DrivingLocationController extends BaseController {
      * 业务逻辑: 根据行政级别查询对应所有区域，供前端级联下拉选择
      * </p>
      */
-    @ApiOperation("查询所有省或市或县")
+    @Operation(summary = "查询所有省或市或县")
     @GetMapping("area/select/{level}")
-    public R<List<AreaListVO>> select(@ApiParam("行政级别：1是省级，2是市级，3是县级") @PathVariable Long level){
+    public R<List<AreaListVO>> select(@Parameter(description = "行政级别：1是省级，2是市级，3是县级") @PathVariable Long level){
         LambdaQueryWrapper<Area> areaLambdaQueryWrapper = new LambdaQueryWrapper<>();
         areaLambdaQueryWrapper.eq(Area::getLevel, level);
         List<Area> list = areaService.list(areaLambdaQueryWrapper);
@@ -262,9 +262,9 @@ public class DrivingLocationController extends BaseController {
      * 返回值: R 包含该省下所有市级区域列表
      * </p>
      */
-    @ApiOperation("查询所有市")
+    @Operation(summary = "查询所有市")
     @GetMapping("city/select/{parentId}")
-    public R<List<AreaListVO>> selectCity(@ApiParam("省id") @PathVariable Long parentId){
+    public R<List<AreaListVO>> selectCity(@Parameter(description = "省id") @PathVariable Long parentId){
         LambdaQueryWrapper<Area> areaLambdaQueryWrapper = new LambdaQueryWrapper<>();
         areaLambdaQueryWrapper.eq(Area::getLevel, "2");
         areaLambdaQueryWrapper.eq(Area::getParentId, parentId);
@@ -283,9 +283,9 @@ public class DrivingLocationController extends BaseController {
      * 返回值: R 包含该市下所有县/区级区域列表
      * </p>
      */
-    @ApiOperation("查询所有县")
+    @Operation(summary = "查询所有县")
     @GetMapping("county/select/{parentId}")
-    public R<List<AreaListVO>> selectcounty(@ApiParam("市id") @PathVariable Long parentId){
+    public R<List<AreaListVO>> selectcounty(@Parameter(description = "市id") @PathVariable Long parentId){
         LambdaQueryWrapper<Area> areaLambdaQueryWrapper = new LambdaQueryWrapper<>();
         areaLambdaQueryWrapper.eq(Area::getLevel, "3");
         areaLambdaQueryWrapper.eq(Area::getParentId, parentId);

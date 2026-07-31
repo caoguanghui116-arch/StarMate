@@ -1,6 +1,6 @@
 package com.mashang.starmate.domain.vo.student;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -17,15 +17,15 @@ import lombok.Data;
 public class AllSubjectVo {
 
     /** 科目唯一标识ID */
-    @ApiModelProperty("科目id")
+    @Schema(description = "科目id")
   private Long subjectId;
 
     /** 科目名称（如科目二、科目三） */
-    @ApiModelProperty("科目名称")
+    @Schema(description = "科目名称")
   private String subjectName;
 
     /** 科目标签（如倒车入库、侧方停车等具体训练项目） */
-    @ApiModelProperty("科目标签")
+    @Schema(description = "科目标签")
   private String tag;
 
 }

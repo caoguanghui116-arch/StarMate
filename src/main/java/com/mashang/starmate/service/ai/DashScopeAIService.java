@@ -65,7 +65,7 @@ public class DashScopeAIService {
      * <p>实现思路：</p>
      * <ol>
      *   <li>构造符合 OpenAI Chat Completions API 格式的请求体（model + messages）</li>
-     *   <li>设置 HTTP 请求头（Content-Type: application/json, Authorization: Bearer xxx）</li>
+     *   <li>设置 HTTP 请求头（Content-Type: application/json, Authentication: Bearer xxx）</li>
      *   <li>通过 RestTemplate 发起 POST 请求到百炼 API</li>
      *   <li>解析响应 JSON，提取 choices[0].message.content 作为AI回复内容</li>
      * </ol>
@@ -91,7 +91,7 @@ public class DashScopeAIService {
         // 设置 HTTP 请求头
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);         // 内容类型为 JSON
-        headers.set("Authorization", "Bearer " + apiKey);           // Bearer Token 认证
+        headers.set("Authentication", "Bearer " + apiKey);           // Bearer Token 认证
 
         // 包装请求实体
         HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);

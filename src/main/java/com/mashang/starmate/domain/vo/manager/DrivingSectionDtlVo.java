@@ -1,6 +1,6 @@
 package com.mashang.starmate.domain.vo.manager;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -17,27 +17,27 @@ import lombok.Data;
 @Data
 public class DrivingSectionDtlVo{
     /** 小节ID */
-    @ApiModelProperty(value = "小节ID", example = "1")
+    @Schema(description = "小节ID", example = "1")
     private Integer sectionId;
 
     /** 所属章节ID */
-    @ApiModelProperty(value = "章ID", example = "1")
+    @Schema(description = "章ID", example = "1")
     private Integer chapterId;
 
     /** 小节名称 */
-    @ApiModelProperty(value = "小节名称", example = "道路交通安全法基本原则")
+    @Schema(description = "小节名称", example = "道路交通安全法基本原则")
     private String sectionName;
 
     /** 小节内容解释说明 */
-    @ApiModelProperty(value = "小节解释", example = "道路交通安全法基本原则...")
+    @Schema(description = "小节解释", example = "道路交通安全法基本原则...")
     private String sectionExplain;
 
     /** 教学图片URL */
-    @ApiModelProperty(value = "教学图片URL", example = "https://cn.bing.com/im...")
+    @Schema(description = "教学图片URL", example = "https://cn.bing.com/im...")
     private String picture;
 
     /** 教学图片的文字解释说明 */
-    @ApiModelProperty(value = "教学图片解释")
+    @Schema(description = "教学图片解释")
     private String pictureExplain;
 }
 

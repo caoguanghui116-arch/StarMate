@@ -1,10 +1,10 @@
 package com.mashang.starmate.domain.param.manager.query;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 账单记录查询参数DTO
@@ -20,7 +20,7 @@ public class DrivingBillRecordQuery {
      * 用户名称
      * 可选。按用户姓名模糊查询账单记录
      */
-    @ApiModelProperty(value = "用户名称", example = "张三")
+    @Schema(description = "用户名称", example = "张三")
     private String userName;
 
     /**
@@ -29,7 +29,7 @@ public class DrivingBillRecordQuery {
      * @DateTimeFormat：Spring MVC参数绑定时的日期格式为"yyyy-MM-dd"
      */
     @DateTimeFormat(pattern = "yyyy-MM-dd ")
-    @ApiModelProperty(value = "开始时间，应当传递标准时间格式", example = "2024-01-10")
+    @Schema(description = "开始时间，应当传递标准时间格式", example = "2024-01-10")
     private String beginTime;
 
     /**
@@ -38,7 +38,7 @@ public class DrivingBillRecordQuery {
      * @DateTimeFormat：Spring MVC参数绑定时的日期格式为"yyyy-MM-dd"
      */
     @DateTimeFormat(pattern = "yyyy-MM-dd ")
-    @ApiModelProperty(value = "结束时间", example = "2024-01-15 ")
+    @Schema(description = "结束时间", example = "2024-01-15 ")
     private String endTime;
 
     /**
@@ -48,7 +48,7 @@ public class DrivingBillRecordQuery {
      * 校验：@NotNull — 不能为空
      */
     @NotNull(message = "用户角色id不能为空")
-    @ApiModelProperty(value = "用户角色id", required = true, example = "102")
+    @Schema(description = "用户角色id", required = true)
     private String roleId;
 
     /**
@@ -56,6 +56,6 @@ public class DrivingBillRecordQuery {
      * 可选。按支付方式筛选
      * 取值范围：0=全部, 1=微信支付, 2=支付宝, 3=银行卡, 4=现金
      */
-    @ApiModelProperty(value = "支付方式", example = "0")
+    @Schema(description = "支付方式", example = "0")
     private String paymentMethod;
 }

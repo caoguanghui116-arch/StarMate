@@ -13,13 +13,13 @@ import com.mashang.starmate.service.manager.IAppointmentService;
 import com.mashang.starmate.service.manager.IInstructorService;
 import com.mashang.starmate.service.student.IStudentService;
 import com.mashang.starmate.common.constant.InstructorConstants;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.validation.annotation.Validated;
@@ -44,7 +44,7 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "学员端--预约")
+@Tag(name = "学员端--预约")
 @RestController
 @RequestMapping("/student")
 public class StudentAppointmentController extends BaseController {
@@ -75,7 +75,7 @@ public class StudentAppointmentController extends BaseController {
      * 返回值: R 包含预约结果VO
      * </p>
      */
-    @ApiOperation("添加预约")
+    @Operation(summary = "添加预约")
     @PostMapping("/create/instructor")
     public R<StudentAppointmentVo> createStudentAppointment(@RequestBody @Validated CreateStudentAppointment createStudentAppointment){
         return R.ok(appointmentService.createAppointment(createStudentAppointment));
@@ -88,7 +88,7 @@ public class StudentAppointmentController extends BaseController {
      * 返回值: R 包含所有教练列表
      * </p>
      */
-    @ApiOperation("查询所有教练")
+    @Operation(summary = "查询所有教练")
     @GetMapping("/all/instructor")
     public R allInstructor(){
         List<AllInstructorListVo> allInstructorListVos = instructorService.allnstructorList();
@@ -102,7 +102,7 @@ public class StudentAppointmentController extends BaseController {
      * 返回值: R 包含学员科目二的教练信息
      * </p>
      */
-    @ApiOperation("我的教练---(科目二)")
+    @Operation(summary = "我的教练---(科目二)")
     @GetMapping("/my/instructor/two")
     public R myInstructorTwo(){
         return R.ok(instructorService.myInstructor());
@@ -115,7 +115,7 @@ public class StudentAppointmentController extends BaseController {
      * 返回值: R 包含学员科目三的教练信息
      * </p>
      */
-    @ApiOperation("我的教练---(科目三)")
+    @Operation(summary = "我的教练---(科目三)")
     @GetMapping("/my/instructor/three")
     public R myInstructorThree(){
         return R.ok(instructorService.myThreeInstructor());
@@ -130,9 +130,9 @@ public class StudentAppointmentController extends BaseController {
      * 业务逻辑: 只查询状态为"在职"的教练（过滤离职/休假教练）
      * </p>
      */
-    @ApiOperation("在职教练预约时间安排")
+    @Operation(summary = "在职教练预约时间安排")
     @GetMapping("/instructor/time/{instructorId}")
-    @ApiImplicitParam(name = "instructorId", value = "教练id")
+    @Parameter(name = "instructorId", description = "教练id")
     public R<ReservationSlot> reservationSlot(@PathVariable Long instructorId){
         // 查询在职状态的教练
         LambdaQueryWrapper<DrivingInstructor> wrapper = new LambdaQueryWrapper<>();
@@ -161,9 +161,9 @@ public class StudentAppointmentController extends BaseController {
      * @param date 预约日期
      * @return AI推荐的低峰时段列表
      */
-    @ApiOperation("ai智能生成低峰时段")
+    @Operation(summary = "ai智能生成低峰时段")
     @GetMapping("/ai/low/peak/time")
-    @ApiImplicitParam(name = "Date", value = "预约日期", example = "yyyy-MM-dd")
+    @Parameter(name = "Date", description = "预约日期", example = "yyyy-MM-dd")
     public R lowPeakTimeSlots(
             @RequestParam
             @DateTimeFormat(pattern = "yyyy-MM-dd")
@@ -181,7 +181,7 @@ public class StudentAppointmentController extends BaseController {
      * 业务逻辑: 根据学员选择的空闲时间，AI智能匹配最适合的教练
      * </p>
      */
-    @ApiOperation("ai教练推荐")
+    @Operation(summary = "ai教练推荐")
     @PostMapping("/ai/instructor")
     public R recommendInstructor(@RequestBody List<TimeSlotVO> timeSlot) {
         return R.ok(

@@ -4,8 +4,7 @@ import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -19,7 +18,7 @@ import java.util.Date;
  * @author StarMate
  */
 @Data
-@ApiModel(description = "驾驶证类型信息")
+@Schema(description = "驾驶证类型信息")
 public class DrivingDriverLicenseType {
 
     /**
@@ -27,28 +26,28 @@ public class DrivingDriverLicenseType {
      * MyBatis Plus注解：@TableId(type = IdType.AUTO) — 主键自增策略
      */
     @TableId(type = IdType.AUTO)
-    @ApiModelProperty(value = "驾驶证类型ID")
+    @Schema(description = "驾驶证类型ID")
     private Long driverLicenseId;
 
     /**
      * 驾照代码
      * 必填。驾照类型的代码标识，如"C1"、"C2"、"B2"、"A1"等
      */
-    @ApiModelProperty(value = "驾驶代码")
+    @Schema(description = "驾驶代码")
     private String driverLicenseCode;
 
     /**
      * 驾照类型名称
      * 必填。驾照类型的显示名称，如"小型汽车C1"、"小型自动挡汽车C2"等
      */
-    @ApiModelProperty(value = "驾驶证类型名称")
+    @Schema(description = "驾驶证类型名称")
     private String driverLicenseName;
 
     /**
      * 培训周期
      * 该驾照类型的预计培训周期，如"3个月"、"6个月"
      */
-    @ApiModelProperty(value = "培训周期")
+    @Schema(description = "培训周期")
     private String trainingCycle;
 
     /**
@@ -56,7 +55,7 @@ public class DrivingDriverLicenseType {
      * MyBatis Plus注解：@TableField(fill = FieldFill.INSERT) — 插入时自动填充当前时间
      */
     @TableField(fill = FieldFill.INSERT)
-    @ApiModelProperty(value = "创建时间")
+    @Schema(description = "创建时间")
     private Date createTime;
 
     /**
@@ -65,7 +64,7 @@ public class DrivingDriverLicenseType {
      *   — 插入和更新时自动填充当前时间
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
-    @ApiModelProperty(value = "更新时间")
+    @Schema(description = "更新时间")
     private Date updateTime;
 
     /**
@@ -73,14 +72,14 @@ public class DrivingDriverLicenseType {
      * 该驾照类型的学习难度等级
      * 取值范围：简单、中等、困难
      */
-    @ApiModelProperty(value = "学习难度")
+    @Schema(description = "学习难度")
     private String learningDifficulty;
 
     /**
      * 备注
      * 驾照类型的补充说明信息
      */
-    @ApiModelProperty(value = "备注")
+    @Schema(description = "备注")
     private String remark;
 
     /**
@@ -88,7 +87,7 @@ public class DrivingDriverLicenseType {
      * 取值范围：0=正常（可用）, 1=停用（不可选）
      * 默认值：0
      */
-    @ApiModelProperty(value = "状态")
+    @Schema(description = "状态")
     private String status;
 
     /**
@@ -96,6 +95,6 @@ public class DrivingDriverLicenseType {
      * 取值范围：0=正常（未删除）, 2=已删除
      * 默认值：0
      */
-    @ApiModelProperty(value = "删除标志")
+    @Schema(description = "删除标志")
     private Integer delFlag;
 }

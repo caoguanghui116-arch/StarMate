@@ -1,7 +1,7 @@
 package com.mashang.starmate.domain.param.manager.query;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -20,21 +20,21 @@ public class DrivingCarQuery {
      * 车辆名称
      * 可选。按车辆名称模糊查询
      */
-    @ApiModelProperty(value = "车辆名字")
+    @Schema(description = "车辆名字")
     private String carName;
 
     /**
      * 车牌号
      * 可选。按车牌号精确或模糊查询
      */
-    @ApiModelProperty(value = "车牌号")
+    @Schema(description = "车牌号")
     private String plateNumber;
 
     /**
      * 车辆型号/类型
      * 可选。按车辆类型筛选，如"C1教练车"、"C2教练车"
      */
-    @ApiModelProperty(value = "车辆型号")
+    @Schema(description = "车辆型号")
     private String carType;
 
     /**
@@ -42,6 +42,6 @@ public class DrivingCarQuery {
      * 可选。按车辆状态筛选
      * 取值范围：0=正常（可用）, 1=维修中, 2=报废, 3=停用
      */
-    @ApiModelProperty(value = "车辆状态")
+    @Schema(description = "车辆状态")
     private String status;
 }

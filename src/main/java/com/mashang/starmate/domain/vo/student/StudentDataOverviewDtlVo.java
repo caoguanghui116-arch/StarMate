@@ -1,31 +1,30 @@
 package com.mashang.starmate.domain.vo.student;
 
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
 
 @Data
-@ApiModel("首页--学员端数据概览响应参数")
+@Schema(description = "首页--学员端数据概览响应参数")
 public class StudentDataOverviewDtlVo {
 
-    @ApiModelProperty("学员id")
+    @Schema(description = "学员id")
     private Long studentId;
 
-    @ApiModelProperty("学员名称")
+    @Schema(description = "学员名称")
     private String studentName;
 
-    @ApiModelProperty("学员当前学习科目id")
+    @Schema(description = "学员当前学习科目id")
     private Long subjectId;
 
-    @ApiModelProperty("学员当前学习科目名称")
+    @Schema(description = "学员当前学习科目名称")
     private String subjectName;
 
-    @ApiModelProperty("学员头像")
+    @Schema(description = "学员头像")
     private String avatar;
 
-    @ApiModelProperty("最新通知")
+    @Schema(description = "最新通知")
     private List<StudentDataOverviewNoticeDtlVo> DataOverviewNoticeDtlVoS;
 }

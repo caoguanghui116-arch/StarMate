@@ -1,7 +1,6 @@
 package com.mashang.starmate.domain.param.manager.create;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -12,7 +11,7 @@ import lombok.Data;
  * @author StarMate
  */
 @Data
-@ApiModel(description = "驾驶证类型信息")
+@Schema(description = "驾驶证类型信息")
 public class DrivingDriverLicenseTypeCreate {
 
     /**
@@ -21,7 +20,7 @@ public class DrivingDriverLicenseTypeCreate {
      * 如："C1"（小型汽车手动挡）、"C2"（小型汽车自动挡）、
      *    "B2"（大型货车）、"A1"（大型客车）
      */
-    @ApiModelProperty(value = "驾驶代码")
+    @Schema(description = "驾驶代码")
     private String driverLicenseCode;
 
     /**
@@ -29,28 +28,28 @@ public class DrivingDriverLicenseTypeCreate {
      * 必填。驾照类型的完整名称
      * 如："小型汽车C1"、"小型自动挡汽车C2"
      */
-    @ApiModelProperty(value = "驾驶证类型名称")
+    @Schema(description = "驾驶证类型名称")
     private String driverLicenseName;
 
     /**
      * 培训周期
      * 该驾照类型的预计培训周期，如"3个月"、"6个月"
      */
-    @ApiModelProperty(value = "培训周期")
+    @Schema(description = "培训周期")
     private String trainingCycle;
 
     /**
      * 学习难度
      * 数字代表星级难度，如1=一星（简单）、5=五星（困难）
      */
-    @ApiModelProperty(value = "学习难度")
+    @Schema(description = "学习难度")
     private String learningDifficulty;
 
     /**
      * 备注
      * 驾照类型的补充说明信息
      */
-    @ApiModelProperty(value = "备注")
+    @Schema(description = "备注")
     private String remark;
 
     /**
@@ -58,6 +57,6 @@ public class DrivingDriverLicenseTypeCreate {
      * 默认值：0（正常可用）
      * 取值范围：0=正常（可用）, 1=停用（不可选）
      */
-    @ApiModelProperty(value = "状态")
+    @Schema(description = "状态")
     private String status;
 }

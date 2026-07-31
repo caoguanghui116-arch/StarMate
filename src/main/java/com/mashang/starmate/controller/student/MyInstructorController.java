@@ -3,12 +3,12 @@ package com.mashang.starmate.controller.student;
 
 import com.mashang.starmate.domain.vo.student.MyInstructorVo;
 import com.mashang.starmate.service.student.IMyInstructorService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,7 +31,7 @@ import java.util.Map;
 @Slf4j
 @RestController
 @RequestMapping("/myInstructor")
-@Api(tags = "学员端--我的教练")
+@Tag(name = "学员端--我的教练")
 public class MyInstructorController extends BaseController {
 
     /**
@@ -50,7 +50,7 @@ public class MyInstructorController extends BaseController {
      * </p>
      */
     @GetMapping
-    @ApiOperation("查询我的教练")
+    @Operation(summary = "查询我的教练")
     public R getMyInstructor(Long studentId) {
         MyInstructorVo myInstructorVo = myInstructorService.selectMyInstructorById(studentId);
         if (myInstructorVo == null) {
@@ -71,7 +71,7 @@ public class MyInstructorController extends BaseController {
      * 业务逻辑: 通过学员ID找到其教练，查询教练的排班矩阵，供前端可视化展示和时段选择
      * </p>
      */
-    @ApiOperation("查询时段安排表")
+    @Operation(summary = "查询时段安排表")
     @GetMapping("/matrix/with-week")
     public Map<String, Object> getScheduleMatrixWithWeek(@RequestParam("studentId") Long studentId) {
         // 通过学员ID查询其教练的排班矩阵

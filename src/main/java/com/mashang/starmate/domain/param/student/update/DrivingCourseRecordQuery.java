@@ -1,14 +1,14 @@
 package com.mashang.starmate.domain.param.student.update;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 @Data
 public class DrivingCourseRecordQuery {
 
-    @ApiModelProperty(value = "内容id")
+    @Schema(description = "内容id")
     private Long contentId;
-//    @ApiModelProperty(value = "记录id")
+//    @Schema(description = "记录id")
 //    private Long recordId;
-    @ApiModelProperty(value = "观看时长")
+    @Schema(description = "观看时长")
     private String viewTime;
 }

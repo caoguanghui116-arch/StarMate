@@ -9,12 +9,12 @@ import com.mashang.starmate.domain.param.student.update.DrivingLabelUpdate;
 import com.mashang.starmate.mapping.student.DrivingLabelMapping;
 import com.mashang.starmate.service.student.IDrivingContentService;
 import com.mashang.starmate.service.student.IDrivingLabelService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -34,7 +34,7 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "学员端--课程标签管理")
+@Tag(name = "学员端--课程标签管理")
 @RestController
 @RequestMapping("/drivingLabel")
 public class DrivingLabelController extends BaseController {
@@ -60,7 +60,7 @@ public class DrivingLabelController extends BaseController {
      * 业务逻辑: 创建前检查标签名称是否已存在（去重）
      * </p>
      */
-    @ApiOperation("新增学习标签")
+    @Operation(summary = "新增学习标签")
     @PostMapping("/save")
     public R insert(@RequestBody DrivingLabelCreate drivingLabelCreate){
         // 校验标签名称唯一性
@@ -83,7 +83,7 @@ public class DrivingLabelController extends BaseController {
      * 业务逻辑: 修改前检查新名称是否与其他标签冲突（排除自身）
      * </p>
      */
-    @ApiOperation("修改学习标签")
+    @Operation(summary = "修改学习标签")
     @PutMapping("/update")
     public R update(@RequestBody DrivingLabelUpdate lableUpdate){
         // 校验修改后的名称是否与其他标签冲突
@@ -107,7 +107,7 @@ public class DrivingLabelController extends BaseController {
      * 业务逻辑: 删除前检查标签下是否存在小节，存在小节则不允许删除（级联保护）
      * </p>
      */
-    @ApiOperation("删除学习标签")
+    @Operation(summary = "删除学习标签")
     @DeleteMapping("/delete/{lableId}")
     public R delete(@PathVariable Long lableId){
         // 检查标签下是否存在小节（防止孤儿数据）

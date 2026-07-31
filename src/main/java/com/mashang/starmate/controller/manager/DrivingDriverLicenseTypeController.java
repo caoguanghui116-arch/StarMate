@@ -12,15 +12,15 @@ import com.mashang.starmate.domain.vo.manager.DrivingDriverLicenseTypeDtlVo;
 import com.mashang.starmate.domain.vo.manager.DrivingDriverLicenseTypeListVo;
 import com.mashang.starmate.mapping.manager.DrivingDirverLicenseTypeMapping;
 import com.mashang.starmate.service.manager.IDrivingDriverLicenseTypeService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.page.PageQuery;
 import com.mashang.starmate.common.page.TableDataInfo;
 import com.mashang.starmate.system.service.ISysDictDataService;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -40,7 +40,7 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "管理端--驾照类型管理")
+@Tag(name = "管理端--驾照类型管理")
 @RestController
 @RequestMapping("/drivingDriverLicenseType")
 public class DrivingDriverLicenseTypeController extends BaseController {
@@ -71,7 +71,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      *   3. 将状态码通过字典服务转换为中文名称返回
      * </p>
      */
-    @ApiOperation("分页查询驾照类型")
+    @Operation(summary = "分页查询驾照类型")
     @GetMapping("/list")
     public TableDataInfo<List<DrivingDriverLicenseTypeListVo>> list(@Validated PageQuery pageQuery,
                                                                     DrivingDriverLicenseTypeQuery driverLicenseTypeQuery){
@@ -121,7 +121,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      * 业务逻辑: 创建前检查驾照类型名称是否已存在（去重校验）
      * </p>
      */
-    @ApiOperation("新增驾照类型")
+    @Operation(summary = "新增驾照类型")
     @PostMapping("/create")
     public R createType(@RequestBody DrivingDriverLicenseTypeCreate drivingDriverLicenseTypeCreate){
         DrivingDriverLicenseType create = DrivingDirverLicenseTypeMapping.INSTANCE.toCreate(drivingDriverLicenseTypeCreate);
@@ -145,7 +145,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      * 返回值: R 删除结果
      * </p>
      */
-    @ApiOperation("删除驾照类型")
+    @Operation(summary = "删除驾照类型")
     @DeleteMapping("/delete/{driverLicenseId}")
     public R deleteType(@PathVariable Long driverLicenseId){
         boolean b = drivingDriverLicenseTypeService.removeById(driverLicenseId);
@@ -161,7 +161,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      * 业务逻辑: 修改前检查更新的名称是否与其他驾照类型冲突（排除自身）
      * </p>
      */
-    @ApiOperation("修改驾照类型")
+    @Operation(summary = "修改驾照类型")
     @PutMapping("/update")
     public R updateType(@RequestBody DrivingDriverLicenseTypeUpdate drivingDriverLicenseTypeUpdate){
         DrivingDriverLicenseType updateType =
@@ -186,7 +186,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      * 返回值: R 包含驾照类型详情VO
      * </p>
      */
-    @ApiOperation("查询驾照类型详情")
+    @Operation(summary = "查询驾照类型详情")
     @GetMapping("/dtl/{driverLicenseId}")
     public R selectDtl(@PathVariable Long driverLicenseId){
         DrivingDriverLicenseType byId = drivingDriverLicenseTypeService.getById(driverLicenseId);

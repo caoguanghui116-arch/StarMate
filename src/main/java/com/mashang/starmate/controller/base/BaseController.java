@@ -1,8 +1,7 @@
-package com.mashang.starmate.common.controller;
+package com.mashang.starmate.controller.base;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.mashang.starmate.common.constant.HttpStatus;
-import com.mashang.starmate.common.page.PageQuery;
 import com.mashang.starmate.common.page.TableDataInfo;
 import com.mashang.starmate.common.vo.R;
 

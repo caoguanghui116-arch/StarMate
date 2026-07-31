@@ -15,18 +15,18 @@ import com.mashang.starmate.service.manager.IBillRecordService;
 import com.mashang.starmate.service.manager.IDrivingBillRecordService;
 import com.mashang.starmate.service.student.IDrivingChargeLtemService;
 import com.mashang.starmate.service.student.IPayService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.utils.SecurityUtils;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -44,7 +44,7 @@ import java.util.Map;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "学员端--财务管理")
+@Tag(name = "学员端--财务管理")
 @RestController
 @RequestMapping("/financial/management")
 public class FinancialManagementController extends BaseController {
@@ -94,7 +94,7 @@ public class FinancialManagementController extends BaseController {
      * </p>
      */
     @PostMapping(value = "/pay", produces = "text/html")
-    @ApiOperation("支付接口")
+    @Operation(summary = "支付接口")
     public String pay(@RequestBody PayRequest req)
             throws AlipayApiException {
         Long chargeItemId;
@@ -219,7 +219,7 @@ public class FinancialManagementController extends BaseController {
      * 业务逻辑: 根据当前登录用户ID查询所有缴费账单
      * </p>
      */
-    @ApiOperation("缴费记录")
+    @Operation(summary = "缴费记录")
     @GetMapping("/payment/record")
     public R<BillRecordListVo> paymentRecord() {
         return R.ok(billRecordServiceImpl.billRecordListVo());
@@ -233,9 +233,9 @@ public class FinancialManagementController extends BaseController {
      * 返回值: R 包含缴费详情VO（支付金额、时间、收费项目等）
      * </p>
      */
-    @ApiOperation("缴费详情")
+    @Operation(summary = "缴费详情")
     @GetMapping("/payment/{payId}")
-    @ApiImplicitParam(name = "payId", value = "支付id")
+    @Parameter(name = "payId", description = "支付id")
     public R<BillRecordDtlVo> paymentDtl(@PathVariable Long payId) {
         return R.ok(billRecordServiceImpl.paymentDtl(payId));
     }

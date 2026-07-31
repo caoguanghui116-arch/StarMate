@@ -1,11 +1,10 @@
 package com.mashang.starmate.domain.param.manager.create;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.Date;
 
 /**
@@ -17,7 +16,7 @@ import java.util.Date;
  * @author StarMate
  */
 @Data
-@ApiModel(description = "学员参加预约参数")
+@Schema(description = "学员参加预约参数")
 public class CreateStudentAppointment {
 
     /**
@@ -26,7 +25,7 @@ public class CreateStudentAppointment {
      * 如：1=科目一(理论), 2=科目二(场地), 3=科目三(路考), 4=科目四(安全文明)
      * 校验：@NotNull — 不能为空
      */
-    @ApiModelProperty(value = "科目id", required = true)
+    @Schema(description = "科目id", required = true)
     @NotNull(message = "科目id不能为空")
     private Long subjectId;
 
@@ -35,7 +34,7 @@ public class CreateStudentAppointment {
      * 必填。关联教练表(driving_instructor)，指定预约的教练
      * 校验：@NotNull — 不能为空
      */
-    @ApiModelProperty(value = "教练id")
+    @Schema(description = "教练id")
     @NotNull(message = "教练id不能为空")
     private Long instructorId;
 
@@ -46,7 +45,7 @@ public class CreateStudentAppointment {
      * @JsonFormat：JSON序列化格式，时区GMT+8（北京时间）
      * 校验：@NotNull — 不能为空
      */
-    @ApiModelProperty(value = "预约开始时间(yyyy-MM-dd HH:mm)")
+    @Schema(description = "预约开始时间(yyyy-MM-dd HH:mm)")
     @NotNull(message = "预约开始时间不能为空")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm", timezone = "GMT+8")
     private Date startTime;
@@ -58,7 +57,7 @@ public class CreateStudentAppointment {
      * @JsonFormat：JSON序列化格式，时区GMT+8（北京时间）
      * 校验：@NotNull — 不能为空
      */
-    @ApiModelProperty(value = "预约结束时间")
+    @Schema(description = "预约结束时间")
     @NotNull(message = "预约结束时间不能为空")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm", timezone = "GMT+8")
     private Date endTime;
@@ -68,7 +67,7 @@ public class CreateStudentAppointment {
      * 必填。关联场地表(driving_location)，指定训练场地
      * 校验：@NotNull — 不能为空
      */
-    @ApiModelProperty(value = "场地id")
+    @Schema(description = "场地id")
     @NotNull(message = "场地id不能为空")
     private Long locationId;
 }

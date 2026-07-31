@@ -6,13 +6,13 @@ import com.mashang.starmate.domain.param.student.update.DrivingStudentUpdate;
 import com.mashang.starmate.domain.vo.student.DrivingStudentDtlVo;
 import com.mashang.starmate.mapping.student.DrivingStudentMapping;
 import com.mashang.starmate.service.student.IDrivingStudentService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.utils.SecurityUtils;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.*;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "学生端--个人信息")
+@Tag(name = "学生端--个人信息")
 @RestController
 @RequestMapping("/drivingStudent")
 public class DrivingStudentController extends BaseController {
@@ -50,7 +50,7 @@ public class DrivingStudentController extends BaseController {
      *   2. 通过当前登录用户ID查询关联的邮箱地址并填充
      * </p>
      */
-    @ApiOperation("查询个人信息详情")
+    @Operation(summary = "查询个人信息详情")
     @GetMapping("/list/{studentId}")
     public R select(@PathVariable Long studentId){
         DrivingStudentDtlVo drivingStudentDtlVo = drivingStudentService.selectById(studentId);
@@ -68,7 +68,7 @@ public class DrivingStudentController extends BaseController {
      * 返回值: R 修改结果
      * </p>
      */
-    @ApiOperation("修改个人信息")
+    @Operation(summary = "修改个人信息")
     @PutMapping("/update")
     public R update(@RequestBody DrivingStudentUpdate drivingStudentUpdate){
         DrivingStudent update = DrivingStudentMapping.INSTANCE.toUpdtae(drivingStudentUpdate);

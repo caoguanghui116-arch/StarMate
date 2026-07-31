@@ -23,7 +23,7 @@ import com.mashang.starmate.service.manager.IInstructorService;
 
 import com.mashang.starmate.service.student.ISubjectService;
 
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 
 import com.mashang.starmate.common.vo.R;
 
@@ -35,12 +35,15 @@ import com.mashang.starmate.common.enums.BusinessType;
 
 import com.mashang.starmate.common.annotation.Log;
 
-import io.swagger.annotations.Api;
+//import io.swagger.annotations.Api;
+//
+//import io.swagger.v3.oas.annotations.Parameter;
+//
+//import io.swagger.annotations.ApiOperation;
 
-import io.swagger.annotations.ApiImplicitParam;
-
-import io.swagger.annotations.ApiOperation;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.BeanUtils;
@@ -51,7 +54,7 @@ import org.springframework.validation.annotation.Validated;
 
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 
 import java.util.ArrayList;
 
@@ -72,7 +75,7 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "管理端--预约管理")
+@Tag(name = "管理端--预约管理")
 @RestController
 @RequestMapping("/home")
 public class AppointmentManagerController extends BaseController {
@@ -103,7 +106,7 @@ public class AppointmentManagerController extends BaseController {
      * 业务场景: 管理端首页展示待处理预约数量
      * </p>
      */
-    @ApiOperation("待审核预约条数")
+    @Operation(summary = "待审核预约条数")
     @GetMapping("/awaiting/approval")
     public R awaitingApproval(){
         return R.ok(appointmentService.awaitingApproval());
@@ -116,7 +119,7 @@ public class AppointmentManagerController extends BaseController {
      * 返回值: 已确认（审批通过）状态的预约总数量
      * </p>
      */
-    @ApiOperation("已确认预约条数")
+    @Operation(summary = "已确认预约条数")
     @GetMapping("/confirm/approval")
     public R confirmApproval(){
         return R.ok(appointmentService.confirmApproval());
@@ -130,7 +133,7 @@ public class AppointmentManagerController extends BaseController {
      * 业务逻辑: 根据预约日期和完成状态过滤统计
      * </p>
      */
-    @ApiOperation("今日完成预约条数")
+    @Operation(summary = "今日完成预约条数")
     @GetMapping("/completed/approval")
     public R completedTodayApproval(){
         return R.ok(appointmentService.completedTodayApproval());
@@ -143,7 +146,7 @@ public class AppointmentManagerController extends BaseController {
      * 返回值: 已取消状态的预约总数量
      * </p>
      */
-    @ApiOperation("已取消预约条数")
+    @Operation(summary = "已取消预约条数")
     @GetMapping("/cancel/approval")
     public R cancelApproval(){
         int i = appointmentService.completedTodayApproval();
@@ -166,7 +169,7 @@ public class AppointmentManagerController extends BaseController {
      *     rows 本身就是 List<T>
      *     泛型 T 只作用在 rows 上
      */
-    @ApiOperation(value = "预约列表",notes = "可以根据预约状态、学员姓名、手机号进行那个模糊以及根据教练名称和科目名称进行查询")
+    @Operation(summary = "预约列表",description = "可以根据预约状态、学员姓名、手机号进行那个模糊以及根据教练名称和科目名称进行查询")
     @GetMapping("all/approval")
     public TableDataInfo<ManagerAppointmentListVo> allApproval(@Validated PageQuery pageQuery, ManagerAppointmentQuery managerAppointmentQuery){
         // 调用Service层分页查询
@@ -187,7 +190,7 @@ public class AppointmentManagerController extends BaseController {
      * 业务逻辑: count >= 10 表示高峰，5 <= count < 10 表示中峰，count < 5 表示低峰
      * </p>
      */
-    @ApiOperation(value = "本周预约高峰统计结果",notes = "count ≥ 10  → 高峰" + "5 ≤ count < 10 → 中峰" + "count < 5 → 低峰")
+    @Operation(summary = "本周预约高峰统计结果",description = "count ≥ 10  → 高峰" + "5 ≤ count < 10 → 中峰" + "count < 5 → 低峰")
     @GetMapping("/weeklyPeak")
     public R weeklyPeak() {
         List<AppointmentPeakVO> peaks =
@@ -202,7 +205,7 @@ public class AppointmentManagerController extends BaseController {
      * 返回值: 所有科目列表（科目ID、科目名称等）
      * </p>
      */
-    @ApiOperation("查询所有科目")
+    @Operation(summary = "查询所有科目")
     @GetMapping("/subject")
     public R<List<AllSubjectVo>> allSubject(){
         return R.ok(subjectService.allSubject());
@@ -215,7 +218,7 @@ public class AppointmentManagerController extends BaseController {
      * 返回值: 所有教练列表（教练ID、姓名、联系方式等）
      * </p>
      */
-    @ApiOperation("查询所有教练")
+    @Operation(summary = "查询所有教练")
     @GetMapping("/instructor")
     public R allInstructor(){
         List<AllInstructorListVo> allInstructorListVos = instructorService.allnstructorList();
@@ -230,9 +233,9 @@ public class AppointmentManagerController extends BaseController {
      * 返回值: 预约详情VO（包含学员信息、教练信息、预约时间、状态等）
      * </p>
      */
-    @ApiOperation("预约详情")
+    @Operation(summary = "预约详情")
     @GetMapping("/appointment/dtl/{appointmentId}")
-    @ApiImplicitParam(name = "appointmentId",value = "预约id")
+    @Parameter(name = "appointmentId", description = "预约id")
     public R<ManagerAppointmentListVo> appointmentDtl(@PathVariable Long appointmentId){
         return R.ok(appointmentService.appointmentDtl(appointmentId));
     }
@@ -245,9 +248,9 @@ public class AppointmentManagerController extends BaseController {
      * 业务逻辑: 将指定预约的状态更新为"已确认"
      * </p>
      */
-    @ApiOperation("通过预约")
+    @Operation(summary = "通过预约")
     @PutMapping("/update/status/{appointmentId}")
-    @ApiImplicitParam(name = "appointmentId",value = "预约id")
+    @Parameter(name = "appointmentId", description = "预约id")
     public R updateStatus(@PathVariable Long appointmentId) {
         return toR(appointmentService.updateStatus(appointmentId));
     }
@@ -260,9 +263,9 @@ public class AppointmentManagerController extends BaseController {
      * 业务逻辑: 管理员拒绝预约，将预约标记为取消状态
      * </p>
      */
-    @ApiOperation("拒绝预约")
+    @Operation(summary = "拒绝预约")
     @DeleteMapping("delete/{appointmentId}")
-    @ApiImplicitParam(name = "appointmentId",value = "预约id")
+    @Parameter(name = "appointmentId", description = "预约id")
     public R deleteCourse(@PathVariable Long appointmentId) {
         return toR(appointmentService.managerDeleteAppointment(appointmentId));
     }
@@ -276,7 +279,7 @@ public class AppointmentManagerController extends BaseController {
      *           count >= 10 表示高峰，5 <= count < 10 表示中峰，count < 5 表示低峰
      * </p>
      */
-    @ApiOperation(value = "Ai下周预测",notes = "count ≥ 10  → 高峰" + "5 ≤ count < 10 → 中峰" + "count < 5 → 低峰")
+    @Operation(summary = "Ai下周预测",description = "count ≥ 10  → 高峰" + "5 ≤ count < 10 → 中峰" + "count < 5 → 低峰")
     @PostMapping("/chat/appointment")
     public R chatAppointment() {
         return R.ok(appointmentService.getNextWeeklyAppointmentPeaks());
@@ -290,7 +293,7 @@ public class AppointmentManagerController extends BaseController {
      * 业务逻辑: 调用AI模型对预约数据进行综合分析
      * </p>
      */
-    @ApiOperation(value = "Ai智能分析")
+    @Operation(summary = "Ai智能分析")
     @PostMapping("/smart/analysis")
     public R smartAnalysis() {
         return R.ok(appointmentService.smartAnalysis());
@@ -306,7 +309,7 @@ public class AppointmentManagerController extends BaseController {
      * 业务逻辑: 最多导出10000条记录，将预约列表数据转换为导出VO再生成Excel
      * </p>
      */
-    @ApiOperation("导出预约记录Excel")
+    @Operation(summary = "导出预约记录Excel")
     @Log(title = "预约记录导出", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
     public void export(HttpServletResponse response,

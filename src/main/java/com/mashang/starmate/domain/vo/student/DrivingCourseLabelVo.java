@@ -1,6 +1,6 @@
 package com.mashang.starmate.domain.vo.student;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
@@ -19,11 +19,11 @@ import java.util.List;
 @Data
 public class DrivingCourseLabelVo {
     /** 标签ID */
-    @ApiModelProperty(value = "标签ID", example = "1", required = true)
+    @Schema(description = "标签ID", example = "1", required = true)
     private Integer lableId;
 
     /** 标签名称 */
-    @ApiModelProperty(value = "标签名称", example = "道路交通安全法规", required = true)
+    @Schema(description = "标签名称", example = "道路交通安全法规", required = true)
     private String lableName;
 
     /** 该标签下的课程内容列表 */

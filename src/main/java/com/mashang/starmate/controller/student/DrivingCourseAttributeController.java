@@ -15,16 +15,16 @@ import com.mashang.starmate.service.student.IDrivingContentService;
 import com.mashang.starmate.service.student.IDrivingCourseAttributeRecordService;
 import com.mashang.starmate.service.student.IDrivingCourseAttributeService;
 import com.mashang.starmate.service.student.IDrivingLabelService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.page.TableDataInfo;
 import com.mashang.starmate.common.utils.SecurityUtils;
 import com.mashang.starmate.common.utils.StringUtils;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -45,7 +45,7 @@ import java.util.List;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "学员端--课程管理")
+@Tag(name = "学员端--课程管理")
 @RestController
 @RequestMapping("/drivingCourseAttribute")
 public class DrivingCourseAttributeController extends BaseController {
@@ -87,7 +87,7 @@ public class DrivingCourseAttributeController extends BaseController {
      * </p>
      */
     @GetMapping("/Dtl/{attributeId}")
-    @ApiOperation("查询学习资料详情")
+    @Operation(summary = "查询学习资料详情")
     public R selectById(@PathVariable Long attributeId){
         // 查询课程详情（含当前用户学习进度）
         DrivingCourseAttributeVO drivingCourseAttributeVOS = drivingCourseAttributeService.
@@ -127,7 +127,7 @@ public class DrivingCourseAttributeController extends BaseController {
      * 业务逻辑: 查询指定小节的详细内容，同时获取前后相邻小节用于导航
      * </p>
      */
-    @ApiOperation("查询课程下的具体小节信息")
+    @Operation(summary = "查询课程下的具体小节信息")
     @GetMapping("/selectContent/{contentId}")
     public R selectContent(@PathVariable Long contentId){
         DrivingCourseAndContentVo drivingCourseAndContentVo = drivingContentService.selectContentWithPrevNext(contentId);
@@ -150,9 +150,9 @@ public class DrivingCourseAttributeController extends BaseController {
      *   3. 将统计数据填充到每个列表项的VO中
      * </p>
      */
-    @ApiOperation("查询学习资料列表")
+    @Operation(summary = "查询学习资料列表")
     @GetMapping("/list")
-    public TableDataInfo<List<DrivingCourseStudentListVo>> list(@ApiParam("课程名称") String name){
+    public TableDataInfo<List<DrivingCourseStudentListVo>> list(@Parameter(description = "课程名称") String name){
         // 按课程名称模糊搜索
         LambdaQueryWrapper<DrivingCourseAttribute> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.like(StringUtils.isNotEmpty(name), DrivingCourseAttribute::getAttributeName, name);
@@ -187,7 +187,7 @@ public class DrivingCourseAttributeController extends BaseController {
      * 业务逻辑: 创建前检查课程名称是否已存在（去重）
      * </p>
      */
-    @ApiOperation("新增学习课程")
+    @Operation(summary = "新增学习课程")
     @PostMapping("/save")
     public R insert(@RequestBody DrivingCourseAttributeCreate attributeCreate){
         // 校验课程名称唯一性
@@ -210,7 +210,7 @@ public class DrivingCourseAttributeController extends BaseController {
      * 业务逻辑: 修改前检查课程名称是否与其他课程冲突（排除自身）
      * </p>
      */
-    @ApiOperation("修改学习课程")
+    @Operation(summary = "修改学习课程")
     @PutMapping("/update")
     public R update(@RequestBody DrivingCourseAttributeUpdate attributeUpdate){
         // 校验修改后的名称是否与其他课程冲突
@@ -234,7 +234,7 @@ public class DrivingCourseAttributeController extends BaseController {
      * 业务逻辑: 删除前检查课程下是否存在标签（章），有标签则不允许删除
      * </p>
      */
-    @ApiOperation("删除学习课程")
+    @Operation(summary = "删除学习课程")
     @DeleteMapping("/delete/{attributeId}")
     public R delete(@PathVariable Long attributeId){
         // 检查课程下是否存在标签（级联保护）

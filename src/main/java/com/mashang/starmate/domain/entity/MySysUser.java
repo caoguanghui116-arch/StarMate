@@ -15,7 +15,7 @@ import java.util.Date;
  * @author StarMate
  */
 @Data
-public class MySysUser {
+public class  MySysUser {
 
     /**
      * 用户ID（主键）

@@ -1,6 +1,6 @@
 package com.mashang.starmate.domain.entity;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -18,7 +18,7 @@ public class DrivingInstructorStatus {
      * 教练总数
      * 驾校所有教练的总人数（含在职和离职）
      */
-    @ApiModelProperty(value = "教练数")
+    @Schema(description = "教练数")
     private Long instructorNum;
 
     /**
@@ -26,7 +26,7 @@ public class DrivingInstructorStatus {
      * 当前在职的教练人数
      * 状态为0（正常/在职）的教练数量
      */
-    @ApiModelProperty(value = "在职教职工")
+    @Schema(description = "在职教职工")
     private Long onJobNuml;
 
     /**
@@ -34,7 +34,7 @@ public class DrivingInstructorStatus {
      * 所有教练的平均评分，范围0.0~5.0
      * 由系统统计计算得出
      */
-    @ApiModelProperty(value = "平均评分")
+    @Schema(description = "平均评分")
     private Double ratingAvg;
 
     /**
@@ -42,6 +42,6 @@ public class DrivingInstructorStatus {
      * 所有教练的平均工作负荷描述
      * 如"中等"、"较高"、"较低"
      */
-    @ApiModelProperty(value = "平均工作量")
+    @Schema(description = "平均工作量")
     private String averageWorkload;
 }

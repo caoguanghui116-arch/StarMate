@@ -1,8 +1,7 @@
 package com.mashang.starmate.domain.vo.manager;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -18,40 +17,40 @@ import java.util.Date;
  * @author StarMate
  */
 @Data
-@ApiModel(value = "驾照类型列表VO", description = "驾照类型列表VO")
+@Schema(description = "驾照类型列表VO")
 public class DrivingDriverLicenseTypeListVo {
 
     /** 驾驶证类型ID */
-    @ApiModelProperty(value = "驾驶证类型ID")
+    @Schema(description = "驾驶证类型ID")
     private Long driverLicenseId;
 
     /** 驾驶证类型代码（如C1、C2、B1等） */
-    @ApiModelProperty(value = "驾驶代码")
+    @Schema(description = "驾驶代码")
     private String driverLicenseCode;
 
     /** 驾驶证类型名称 */
-    @ApiModelProperty(value = "驾驶证类型名称")
+    @Schema(description = "驾驶证类型名称")
     private String driverLicenseName;
 
     /** 该类型驾驶证的培训周期 */
-    @ApiModelProperty(value = "培训周期")
+    @Schema(description = "培训周期")
     private String trainingCycle;
 
     /** 创建时间，格式化北京时间 */
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
-    @ApiModelProperty(value = "创建时间")
+    @Schema(description = "创建时间")
     private Date createTime;
 
     /** 学习难度等级 */
-    @ApiModelProperty(value = "学习难度")
+    @Schema(description = "学习难度")
     private String learningDifficulty;
 
     /** 状态代码 */
-    @ApiModelProperty(value = "状态")
+    @Schema(description = "状态")
     private String status;
 
     /** 状态中文名称 */
-    @ApiModelProperty(value = "状态名称")
+    @Schema(description = "状态名称")
     private String statusName;
 
 

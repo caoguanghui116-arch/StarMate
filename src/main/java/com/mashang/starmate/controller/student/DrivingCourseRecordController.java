@@ -9,13 +9,13 @@ import com.mashang.starmate.service.student.IDrivingAttributeUseridService;
 import com.mashang.starmate.service.student.IDrivingContentService;
 import com.mashang.starmate.service.student.IDrivingCourseRecordService;
 import com.mashang.starmate.service.student.IDrivingStudentService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.utils.SecurityUtils;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,7 +30,7 @@ import org.springframework.web.bind.annotation.*;
  * @author StarMate
  */
 @Slf4j
-@Api(tags = "学生学习记录管理")
+@Tag(name = "学生学习记录管理")
 @RestController
 @RequestMapping("/drivingCourseRecord")
 public class DrivingCourseRecordController extends BaseController {
@@ -72,7 +72,7 @@ public class DrivingCourseRecordController extends BaseController {
      *   4. 如果已有记录，返回提示
      * </p>
      */
-    @ApiOperation("新增学习记录")
+    @Operation(summary = "新增学习记录")
     @PostMapping("/CourseRecord/save")
     public R saveRecord(@RequestParam Long ContentId){
         // 检查是否已存在该小节的学习记录
@@ -111,7 +111,7 @@ public class DrivingCourseRecordController extends BaseController {
      * 业务逻辑: 实时更新学员对某小节的已观看时长，用于学习进度计算
      * </p>
      */
-    @ApiOperation("更新观看时长")
+    @Operation(summary = "更新观看时长")
     @PutMapping("/CourseRecord/update")
     public R updateRecord(@RequestBody DrivingCourseRecordQuery drivingCourseRecordQuery){
         int i = drivingCourseRecordService.updateRecord(drivingCourseRecordQuery);

@@ -1,6 +1,8 @@
 package com.mashang.starmate.system.service;
 
+import com.mashang.starmate.common.vo.AjaxResult;
 import com.mashang.starmate.domain.entity.SysUser;
+import com.mashang.starmate.domain.param.manager.query.LoginUserQuery;
 
 /**
  * 系统用户服务接口
@@ -52,4 +54,7 @@ public interface ISysUserService {
      * @return 匹配的 SysUser 对象（已经过 MySysUser → SysUser 转换），若未找到则返回 null
      */
     SysUser selectUserById(Long userId);
+
+    //管理员登陆
+    AjaxResult login(LoginUserQuery user);
 }

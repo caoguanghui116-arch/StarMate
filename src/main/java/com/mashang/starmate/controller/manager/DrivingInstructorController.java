@@ -12,21 +12,21 @@ import com.mashang.starmate.domain.vo.manager.DrivingOneInstructorVo;
 import com.mashang.starmate.domain.vo.manager.DrivingRatingStudentVO;
 import com.mashang.starmate.service.manager.IDrivingInstructorService;
 import com.mashang.starmate.common.annotation.Log;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.page.PageQuery;
 import com.mashang.starmate.common.page.TableDataInfo;
 import com.mashang.starmate.common.enums.BusinessType;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -49,7 +49,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@Api(tags = "管理端--教练管理")
+@Tag(name = "管理端--教练管理")
 @RequestMapping("/instructorManager")
 public class DrivingInstructorController extends BaseController {
 
@@ -68,7 +68,7 @@ public class DrivingInstructorController extends BaseController {
      * </p>
      */
     @GetMapping("/list")
-    @ApiOperation("分页查询教练列表")
+    @Operation(summary = "分页查询教练列表")
     public TableDataInfo<DrivingInstructorListVo> list(PageQuery pageQuery) {
         Page<DrivingInstructorListVo> drivingInstructorListVoPage = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         Page<DrivingInstructorListVo> list = drivingInstructorService.getList(drivingInstructorListVoPage);
@@ -84,7 +84,7 @@ public class DrivingInstructorController extends BaseController {
      * </p>
      */
     @GetMapping("/selectOne")
-    @ApiOperation("查询教练详细信息")
+    @Operation(summary = "查询教练详细信息")
     public R selectOne(@RequestParam("instructorId") Long instructorId) {
         DrivingOneInstructorVo instructor = drivingInstructorService.getByInstructorId(instructorId);
         if (instructor == null) {
@@ -104,7 +104,7 @@ public class DrivingInstructorController extends BaseController {
      * </p>
      */
     @GetMapping("/selectInstructor")
-    @ApiOperation("搜索教练")
+    @Operation(summary = "搜索教练")
     public TableDataInfo<DrivingOneInstructorVo> selectInstructor(@RequestParam("instructorName") String instructorName, PageQuery pageQuery) {
         Page<DrivingOneInstructorVo> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         Page<DrivingOneInstructorVo> instructor = drivingInstructorService.getByInstructorName(instructorName, page);
@@ -123,7 +123,7 @@ public class DrivingInstructorController extends BaseController {
      * </p>
      */
     @GetMapping("/selectAllStatus")
-    @ApiOperation("查看所有教练状态")
+    @Operation(summary = "查看所有教练状态")
     public R selectAllStatus() {
         return R.ok(drivingInstructorService.getAllStatus());
     }
@@ -142,17 +142,19 @@ public class DrivingInstructorController extends BaseController {
      * </p>
      */
     @GetMapping("/getRating")
-    @ApiOperation("查看教练评论")
-    public TableDataInfo<DrivingRatingStudentVO> getRating(@RequestParam("instructorId") Long instructorId, PageQuery pageQuery,
+    @Operation(summary = "查看教练评论")
+    public TableDataInfo<DrivingRatingStudentVO> getRating(@RequestParam("instructorId") Long instructorId,
+                                                           PageQuery pageQuery,
                                                            @RequestParam(value = "timeFilter", required = false, defaultValue = "all")
-                                                           @ApiParam(value = "时间筛选: all(全部时间), week(最近一周), month(最近一月), quarter(最近三月)",
-                                                                   allowableValues = "all,week,month,quarter",
-                                                                   example = "week") String timeFilter,
+                                                               @Parameter(
+                                                                       description = "时间筛选，可选值：all(全部时间), week(最近一周), month(最近一月), quarter(最近三月)",
+                                                                       example = "week"
+                                                               ) String timeFilter,
                                                            @RequestParam(value = "scoreLevel", required = false, defaultValue = "all")
-                                                               @ApiParam(value = "时间筛选: one(一星）,two（二星）,three（三星）,four（四星）,five（五星）,all（全部）",
-                                                                       allowableValues = "one,two,three,four,five,all",
-                                                                       example = "one")
-                                                           String scoreLevel) {
+                                                               @Parameter(
+                                                                       description = "评分等级，可选值：one(一星),two(二星),three(三星),four(四星),five(五星),all(全部)",
+                                                                       example = "one"
+                                                               ) String scoreLevel) {
         Page<DrivingRatingStudentVO> drivingRatingPage = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         Page<DrivingRatingStudentVO> rating = drivingInstructorService.getRatingByInstructorWithStudentInfo(instructorId, drivingRatingPage, timeFilter, scoreLevel);
         // 如果没有评论数据，返回空列表但附上提示信息
@@ -176,7 +178,7 @@ public class DrivingInstructorController extends BaseController {
      * </p>
      */
     @PostMapping("/createInstructor")
-    @ApiOperation("新增教练")
+    @Operation(summary = "新增教练")
     public R insert(DrivingInstructorCreate drivingInstructorCreate) {
         DrivingInstructorListVo insert = drivingInstructorService.insert(drivingInstructorCreate);
         if (insert == null) {
@@ -194,7 +196,7 @@ public class DrivingInstructorController extends BaseController {
      * </p>
      */
     @PutMapping("/updateInstructor")
-    @ApiOperation("修改教练")
+    @Operation(summary = "修改教练")
     public R update(DrivingInstructorUpdate drivingInstructorUpdate) {
         DrivingInstructorListVo update = drivingInstructorService.update(drivingInstructorUpdate);
         if (update == null) {
@@ -212,7 +214,7 @@ public class DrivingInstructorController extends BaseController {
      * 业务逻辑: 返回7天 x 19个时段（4:00-23:00）的排班矩阵
      * </p>
      */
-    @ApiOperation("查询时段安排表")
+    @Operation(summary = "查询时段安排表")
     @GetMapping("/matrix/with-week")
     public Map<String, Object> getScheduleMatrixWithWeek(@RequestParam("instructorId") Long instructorId) {
         int[][] matrix = drivingInstructorService.createScheduleMatrixFromDB(instructorId);
@@ -243,7 +245,7 @@ public class DrivingInstructorController extends BaseController {
      *   5. 执行部分排班更新
      * </p>
      */
-    @ApiOperation("更新部分时段安排")
+    @Operation(summary = "更新部分时段安排")
     @PostMapping("/updatePartialSchedule")
     public R updatePartialSchedule(DrivingScheduleUpdateDTO dto) {
         try {
@@ -289,7 +291,7 @@ public class DrivingInstructorController extends BaseController {
      * 业务逻辑: 查询所有教练（最多10000条），转换为导出VO后导出Excel
      * </p>
      */
-    @ApiOperation("导出教练信息Excel")
+    @Operation(summary = "导出教练信息Excel")
     @Log(title = "教练信息导出", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
     public void export(HttpServletResponse response) {

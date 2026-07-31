@@ -1,46 +1,45 @@
 package com.mashang.starmate.domain.param.manager.update;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
  * 地点管理实体类
  */
 @Data
-@ApiModel(description = "地点管理实体")
+@Schema(description = "地点管理实体")
 public class DrivingLocationUpdate {
 
-    @ApiModelProperty(value = "地点id", example = "1")
+    @Schema(description = "地点id", example = "1")
     private Long LocationId;
-    @ApiModelProperty(value = "地点名称", example = "主训练场A", required = true)
+    @Schema(description = "地点名称", example = "主训练场A", required = true)
     private String locationName;
 
-    @ApiModelProperty(value = "地区ID", example = "110000", notes = "关联地区表")
+    @Schema(description = "地区ID", example = "110000")
     private Long areaId;
 
-    @ApiModelProperty(value = "地点类型ID", example = "1", notes = "关联字典表")
+    @Schema(description = "地点类型ID", example = "1")
     private String locationTypeId;
 
-    @ApiModelProperty(value = "地点编号", example = "LOC001")
+    @Schema(description = "地点编号", example = "LOC001")
     private String locationNo;
 
-    @ApiModelProperty(value = "容量", example = "50人")
+    @Schema(description = "容量", example = "50人")
     private String capacity;
 
-    @ApiModelProperty(value = "状态", example = "0", notes = "0:正常 1:停用")
+    @Schema(description = "状态", example = "0")
     private String status;
 
 
-    @ApiModelProperty(value = "负责人", example = "张主任")
+    @Schema(description = "负责人", example = "张主任")
     private String master;
 
-    @ApiModelProperty(value = "联系电话", example = "13800138000")
+    @Schema(description = "联系电话", example = "13800138000")
     private String phoneNum;
 
-    @ApiModelProperty(value = "备注", example = "主要训练场地")
+    @Schema(description = "备注", example = "主要训练场地")
     private String remark;
 
-    @ApiModelProperty(value = "详细地址", example = "建国路88号")
+    @Schema(description = "详细地址", example = "建国路88号")
     private String address;
 }

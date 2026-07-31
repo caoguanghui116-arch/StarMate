@@ -1,23 +1,23 @@
 package com.mashang.starmate.domain.param.manager.update;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
 @Data
 public class DrivingScheduleUpdateDTO {
-    @ApiModelProperty(value = "教练ID", required = true, example = "1")
+    @Schema(description = "教练ID", required = true, example = "1")
     private Integer instructorId;
 
-        @ApiModelProperty(value = "星期几：1=周一, 2=周二, ..., 7=周日", example = "1")
+        @Schema(description = "星期几：1=周一, 2=周二, ..., 7=周日", example = "1")
         private String weekDay;
 
-        @ApiModelProperty(value = "时间段索引：0=4:00-5:00, ..., 18=22:00-23:00", example = "1,2,3,4")
+        @Schema(description = "时间段索引：0=4:00-5:00, ..., 18=22:00-23:00", example = "1,2,3,4")
         private String timeSlot;
 
-        @ApiModelProperty(value = "状态：-1=未设置, 0=不可预约, 1=可预约", example = "1")
+        @Schema(description = "状态：-1=未设置, 0=不可预约, 1=可预约", example = "1")
         private Integer status;
 
         public void setWeekDay(String weekDay) {
@@ -35,18 +35,18 @@ public class DrivingScheduleUpdateDTO {
     public Integer getInstructorId() { return instructorId; }
     public void setInstructorId(Integer instructorId) { this.instructorId = instructorId; }
     @JsonIgnore
-    @ApiModelProperty(hidden = true)
+    @Schema(hidden = true)
     public List<Integer> getWeekDayList() {
         return parseIntegerList(this.weekDay);
     }
     @JsonIgnore
-    @ApiModelProperty(hidden = true)
+    @Schema(hidden = true)
     public List<Integer> getTimeSlotList() {
         return parseIntegerList(this.timeSlot);
     }
 
     @JsonIgnore
-    @ApiModelProperty(hidden = true)
+    @Schema(hidden = true)
     public List<Integer> parseIntegerList(String input) {
         List<Integer> list = new ArrayList<>();
 

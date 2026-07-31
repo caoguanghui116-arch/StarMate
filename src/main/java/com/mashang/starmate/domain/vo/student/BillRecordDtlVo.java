@@ -1,7 +1,7 @@
 package com.mashang.starmate.domain.vo.student;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -20,35 +20,35 @@ import java.util.Date;
 public class BillRecordDtlVo {
 
     /** 缴费项目名称 */
-    @ApiModelProperty("缴费项目名称")
+    @Schema(description = "缴费项目名称")
     private String chargeLtemName;
 
     /** 缴费金额（单位：元） */
-    @ApiModelProperty("缴费金额")
+    @Schema(description = "缴费金额")
     private double amount;
 
     /** 支付方式（0=微信，1=支付宝，2=银行卡） */
-    @ApiModelProperty("支付方式(0 微信,1 支付宝,2 银行卡)")
+    @Schema(description = "支付方式(0 微信,1 支付宝,2 银行卡)")
     private String payType;
 
     /** 支付订单ID */
-    @ApiModelProperty("订单号")
+    @Schema(description = "订单号")
     private Long payId;
 
     /** 支付业务编号（交易流水号） */
-    @ApiModelProperty("订单号")
+    @Schema(description = "订单号")
     private String payNo;
 
     /** 缴费时间 */
-    @ApiModelProperty("缴费时间")
+    @Schema(description = "缴费时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm",timezone = "GMT+8")
     private Date createTime;
 
     /** 支付状态（0=支付成功，1=未支付） */
-    @ApiModelProperty("支付状态(0 支付成功 1 未支付)")
+    @Schema(description = "支付状态(0 支付成功 1 未支付)")
     private String status;
 
     /** 缴费记录的详细说明或备注 */
-    @ApiModelProperty("详细说明")
+    @Schema(description = "详细说明")
     private String detailedExplanation;
 }

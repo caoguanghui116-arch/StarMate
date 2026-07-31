@@ -1,14 +1,14 @@
 package com.mashang.starmate.domain.param.student.update;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import org.springframework.web.multipart.MultipartFile;
 
 @Data
 public class AvatarUpdate {
-    @ApiModelProperty("学生id")
+    @Schema(description = "学生id")
     private Long studentId;
 
-    @ApiModelProperty("头像")
+    @Schema(description = "头像")
     private MultipartFile avatar;
 }

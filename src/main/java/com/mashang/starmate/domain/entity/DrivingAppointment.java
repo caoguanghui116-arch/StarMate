@@ -3,7 +3,7 @@ package com.mashang.starmate.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
@@ -54,14 +54,14 @@ public class DrivingAppointment {
      * 预约开始时间
      * 必填。学员选择的培训开始时间
      */
-    @ApiModelProperty(value = "预约开始时间")
+    @Schema(description = "预约开始时间")
     private Date startTime;
 
     /**
      * 预约结束时间
      * 必填。学员选择的培训结束时间
      */
-    @ApiModelProperty(value = "预约结束时间")
+    @Schema(description = "预约结束时间")
     private Date endTime;
 
     /**

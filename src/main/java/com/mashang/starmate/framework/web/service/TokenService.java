@@ -1,7 +1,7 @@
 package com.mashang.starmate.framework.web.service;
 
 import com.mashang.starmate.common.utils.SecurityUtils;
-import com.mashang.starmate.domain.model.LoginUser;
+import com.mashang.starmate.common.utils.LoginUser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -45,7 +45,7 @@ import java.util.concurrent.TimeUnit;
  * <h3>配置项说明：</h3>
  * <ul>
  *   <li><b>token.expireTime</b>：令牌有效期（分钟），默认 720。可在 application.yml 中覆盖</li>
- *   <li><b>token.header</b>：HTTP 请求头中携带 Token 的字段名，默认 "Authorization"</li>
+ *   <li><b>token.header</b>：HTTP 请求头中携带 Token 的字段名，默认 "Authentication"</li>
  *   <li><b>token.secret</b>：令牌签名密钥（当前版本未使用，预留用于 JWT 签名场景）</li>
  * </ul>
  *
@@ -85,11 +85,11 @@ public class TokenService {
     /**
      * HTTP 请求头中携带 Token 的字段名
      *
-     * <p>默认值为 "Authorization"，符合 RESTful API 的常见约定。
-     * 前端请求时需在 Header 中携带：Authorization: <token值>
+     * <p>默认值为 "Authentication"，符合 RESTful API 的常见约定。
+     * 前端请求时需在 Header 中携带：Authentication: <token值>
      * 可在 application.yml 中通过 token.header 自定义。
      */
-    @Value("${token.header:Authorization}")
+    @Value("${token.header:Authentication}")
     private String tokenHeader;
 
     /**

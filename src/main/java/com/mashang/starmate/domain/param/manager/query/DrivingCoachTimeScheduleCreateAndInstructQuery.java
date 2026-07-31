@@ -1,10 +1,10 @@
 package com.mashang.starmate.domain.param.manager.query;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 /**
@@ -23,9 +23,9 @@ public class DrivingCoachTimeScheduleCreateAndInstructQuery {
      * @DateTimeFormat：Spring MVC参数绑定时的日期格式
      * 校验：@NotNull — 不能为空
      */
-    @NotNull(message = "开始时间不可为空哦哦哦")
+    @NotNull(message = "开始时间不可为空")
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    @ApiModelProperty(value = "开始时间", required = false)
+    @Schema(description = "开始时间")
     private LocalDateTime startTime;
 
     /**
@@ -36,6 +36,6 @@ public class DrivingCoachTimeScheduleCreateAndInstructQuery {
      */
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @NotNull(message = "结束时间不可为空oooq")
-    @ApiModelProperty(value = "结束时间", required = false)
+    @Schema(description = "结束时间")
     private LocalDateTime endTime;
 }

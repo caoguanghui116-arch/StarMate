@@ -15,20 +15,20 @@ import com.mashang.starmate.mapping.manager.DrivingCoachTimeScheduleMapping;
 import com.mashang.starmate.service.manager.IDrivingCoachTimeScheduleService;
 import com.mashang.starmate.service.manager.IDrivingInstructorService;
 import com.mashang.starmate.service.manager.IMySysUserService;
-import com.mashang.starmate.common.controller.BaseController;
+import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.utils.SecurityUtils;
 import com.mashang.starmate.common.utils.StringUtils;
 
 import lombok.extern.slf4j.Slf4j;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
@@ -50,7 +50,7 @@ import java.util.regex.Pattern;
  */
 @Validated
 @Slf4j
-@Api(tags = "管理端-个人中心")
+@Tag(name = "管理端-个人中心")
 @RestController
 @RequestMapping("/drivingCoachTimeSchedule")
 public class DrivingCoachTimeScheduleController extends BaseController {
@@ -91,7 +91,7 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      * </p>
      */
     @GetMapping("selectUser")
-    @ApiOperation("查询管理员信息详情")
+    @Operation(summary = "查询管理员信息详情")
     public R selectByUserId(){
         // 从安全上下文中获取当前登录用户ID
         Long userId = SecurityUtils.getUserId();
@@ -113,7 +113,7 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      * </p>
      */
     @PostMapping("/batchAdd")
-    @ApiOperation("批量新增教练时间安排")
+    @Operation(summary = "批量新增教练时间安排")
     public R batchAddSchedule(@RequestBody @Valid List<DrivingCoachTimeScheduleCreate> scheduleList) {
         // 获取当前登录用户ID
         Long userId = SecurityUtils.getUserId();
@@ -168,7 +168,7 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      * </p>
      */
     @DeleteMapping("/delete")
-    @ApiOperation("批量取消可预约时间安排")
+    @Operation(summary = "批量取消可预约时间安排")
     public R deleteById(@RequestBody @Validated List<DrivingCoachTimeScheduleDelete> deleteList) {
         // 校验删除列表不为空
         if (deleteList == null || deleteList.isEmpty()) {
@@ -218,7 +218,7 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      * </p>
      */
     @GetMapping("/selectByUserId")
-    @ApiOperation("根据安排表查询教练信息")
+    @Operation(summary = "根据安排表查询教练信息")
     public R selectByUserId(@Validated DrivingCoachTimeScheduleCreateAndInstructQuery coachTimeScheduleCreateAndInstructQuery) {
         LocalDateTime startTime = coachTimeScheduleCreateAndInstructQuery.getStartTime();
         LocalDateTime endTime = coachTimeScheduleCreateAndInstructQuery.getEndTime();
@@ -262,10 +262,10 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      *   4. 将实际数据填充到模板中，标识已安排时段的状态和预约人数
      * </p>
      */
-    @ApiOperation("新版查询时间安排")
+    @Operation(summary = "新版查询时间安排")
     @GetMapping("/month")
     public R<List<TimeGridVO>> getCoachMonthTimeGrid(
-            @RequestParam @ApiParam(value = "标准年月格式，2026-10）",
+            @RequestParam @Parameter(description = "标准年月格式，2026-10）",
                     required = true) String yearAndMonth) {
         // 1. 非空校验：先拦截空参
         if (!StringUtils.hasText(yearAndMonth)) {

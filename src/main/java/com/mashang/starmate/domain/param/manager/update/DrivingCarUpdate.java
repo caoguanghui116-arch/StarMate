@@ -1,37 +1,37 @@
 package com.mashang.starmate.domain.param.manager.update;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.Size;
+import jakarta.validation.constraints.Size;
 import java.util.Date;
 
 @Data
 public class DrivingCarUpdate {
-    @ApiModelProperty(value = "车辆ID",required = true)
+    @Schema(description = "车辆ID",required = true)
     private Long carId;
     @Size(min = 2, max = 50, message = "车辆名称长度2-50")
-    @ApiModelProperty(value = "车辆名字")
+    @Schema(description = "车辆名字")
     private String carName;
-    @ApiModelProperty(value = "车辆颜色")
+    @Schema(description = "车辆颜色")
     private String carColor;
-    @ApiModelProperty(value = "车辆品牌")
+    @Schema(description = "车辆品牌")
     private String carBrand;
-    @ApiModelProperty(value = "变速箱")
+    @Schema(description = "变速箱")
     private String transmissionType;
-    @ApiModelProperty(value = "发动机号")
+    @Schema(description = "发动机号")
     private String ein;
-    @ApiModelProperty(value = "vin码")
+    @Schema(description = "vin码")
     private String vin;
-    @ApiModelProperty(value = "年检到期")
+    @Schema(description = "年检到期")
     private Date motExpires;
-    @ApiModelProperty(value = "车辆可载人数")
+    @Schema(description = "车辆可载人数")
     private Long fullPersion;
-    @ApiModelProperty(value = "车牌号")
+    @Schema(description = "车牌号")
     private String plateNumber;
-    @ApiModelProperty(value = "车辆类型")
+    @Schema(description = "车辆类型")
     private String carType;
-    @ApiModelProperty(value = "车辆状态")
+    @Schema(description = "车辆状态")
     private String status;
 
 }
