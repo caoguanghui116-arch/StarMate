@@ -24,6 +24,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -69,6 +70,7 @@ public class DrivingInstructorController extends BaseController {
      */
     @GetMapping("/list")
     @Operation(summary = "分页查询教练列表")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public TableDataInfo<DrivingInstructorListVo> list(PageQuery pageQuery) {
         Page<DrivingInstructorListVo> drivingInstructorListVoPage = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         Page<DrivingInstructorListVo> list = drivingInstructorService.getList(drivingInstructorListVoPage);
@@ -85,6 +87,7 @@ public class DrivingInstructorController extends BaseController {
      */
     @GetMapping("/selectOne")
     @Operation(summary = "查询教练详细信息")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public R selectOne(@RequestParam("instructorId") Long instructorId) {
         DrivingOneInstructorVo instructor = drivingInstructorService.getByInstructorId(instructorId);
         if (instructor == null) {
@@ -105,6 +108,7 @@ public class DrivingInstructorController extends BaseController {
      */
     @GetMapping("/selectInstructor")
     @Operation(summary = "搜索教练")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public TableDataInfo<DrivingOneInstructorVo> selectInstructor(@RequestParam("instructorName") String instructorName, PageQuery pageQuery) {
         Page<DrivingOneInstructorVo> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         Page<DrivingOneInstructorVo> instructor = drivingInstructorService.getByInstructorName(instructorName, page);
@@ -124,6 +128,7 @@ public class DrivingInstructorController extends BaseController {
      */
     @GetMapping("/selectAllStatus")
     @Operation(summary = "查看所有教练状态")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public R selectAllStatus() {
         return R.ok(drivingInstructorService.getAllStatus());
     }
@@ -143,6 +148,7 @@ public class DrivingInstructorController extends BaseController {
      */
     @GetMapping("/getRating")
     @Operation(summary = "查看教练评论")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public TableDataInfo<DrivingRatingStudentVO> getRating(@RequestParam("instructorId") Long instructorId,
                                                            PageQuery pageQuery,
                                                            @RequestParam(value = "timeFilter", required = false, defaultValue = "all")
@@ -179,6 +185,7 @@ public class DrivingInstructorController extends BaseController {
      */
     @PostMapping("/createInstructor")
     @Operation(summary = "新增教练")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public R insert(DrivingInstructorCreate drivingInstructorCreate) {
         DrivingInstructorListVo insert = drivingInstructorService.insert(drivingInstructorCreate);
         if (insert == null) {
@@ -197,6 +204,7 @@ public class DrivingInstructorController extends BaseController {
      */
     @PutMapping("/updateInstructor")
     @Operation(summary = "修改教练")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public R update(DrivingInstructorUpdate drivingInstructorUpdate) {
         DrivingInstructorListVo update = drivingInstructorService.update(drivingInstructorUpdate);
         if (update == null) {
@@ -216,6 +224,7 @@ public class DrivingInstructorController extends BaseController {
      */
     @Operation(summary = "查询时段安排表")
     @GetMapping("/matrix/with-week")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public Map<String, Object> getScheduleMatrixWithWeek(@RequestParam("instructorId") Long instructorId) {
         int[][] matrix = drivingInstructorService.createScheduleMatrixFromDB(instructorId);
         Map<String, Object> result = new HashMap<>();
@@ -247,6 +256,7 @@ public class DrivingInstructorController extends BaseController {
      */
     @Operation(summary = "更新部分时段安排")
     @PostMapping("/updatePartialSchedule")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public R updatePartialSchedule(DrivingScheduleUpdateDTO dto) {
         try {
             // 参数验证：教练ID
@@ -291,20 +301,21 @@ public class DrivingInstructorController extends BaseController {
      * 业务逻辑: 查询所有教练（最多10000条），转换为导出VO后导出Excel
      * </p>
      */
-    @Operation(summary = "导出教练信息Excel")
-    @Log(title = "教练信息导出", businessType = BusinessType.EXPORT)
-    @GetMapping("/export")
-    public void export(HttpServletResponse response) {
-        Page<DrivingInstructorListVo> page = new Page<>(1, 10000);
-        Page<DrivingInstructorListVo> result = drivingInstructorService.getList(page);
-        List<InstructorExportVo> exportList = new ArrayList<>();
-        for (DrivingInstructorListVo vo : result.getRecords()) {
-            InstructorExportVo exportVo = new InstructorExportVo();
-            BeanUtils.copyProperties(vo, exportVo);
-            exportList.add(exportVo);
-        }
-        EasyExcelUtils.export(response, "教练信息", "教练信息",
-                InstructorExportVo.class, exportList);
-    }
+//    @Operation(summary = "导出教练信息Excel")
+//    @Log(title = "教练信息导出", businessType = BusinessType.EXPORT)
+//    @GetMapping("/export")
+//    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
+//    public void export(HttpServletResponse response) {
+//        Page<DrivingInstructorListVo> page = new Page<>(1, 10000);
+//        Page<DrivingInstructorListVo> result = drivingInstructorService.getList(page);
+//        List<InstructorExportVo> exportList = new ArrayList<>();
+//        for (DrivingInstructorListVo vo : result.getRecords()) {
+//            InstructorExportVo exportVo = new InstructorExportVo();
+//            BeanUtils.copyProperties(vo, exportVo);
+//            exportList.add(exportVo);
+//        }
+//        EasyExcelUtils.export(response, "教练信息", "教练信息",
+//                InstructorExportVo.class, exportList);
+//    }
 
 }

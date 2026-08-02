@@ -24,6 +24,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -95,6 +96,7 @@ public class FinancialManagementController extends BaseController {
      */
     @PostMapping(value = "/pay", produces = "text/html")
     @Operation(summary = "支付接口")
+    @PreAuthorize("@myExpressionUtil.myAuthority('pay:manager')")
     public String pay(@RequestBody PayRequest req)
             throws AlipayApiException {
         Long chargeItemId;
@@ -221,6 +223,7 @@ public class FinancialManagementController extends BaseController {
      */
     @Operation(summary = "缴费记录")
     @GetMapping("/payment/record")
+    @PreAuthorize("@myExpressionUtil.myAuthority('pay:manager')")
     public R<BillRecordListVo> paymentRecord() {
         return R.ok(billRecordServiceImpl.billRecordListVo());
     }
@@ -235,6 +238,7 @@ public class FinancialManagementController extends BaseController {
      */
     @Operation(summary = "缴费详情")
     @GetMapping("/payment/{payId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('pay:manager')")
     @Parameter(name = "payId", description = "支付id")
     public R<BillRecordDtlVo> paymentDtl(@PathVariable Long payId) {
         return R.ok(billRecordServiceImpl.paymentDtl(payId));

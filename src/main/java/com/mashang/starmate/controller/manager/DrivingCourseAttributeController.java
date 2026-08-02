@@ -1,5 +1,5 @@
 
-package com.mashang.starmate.controller.student;
+package com.mashang.starmate.controller.manager;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.mashang.starmate.domain.entity.DrivingCourseAttribute;
@@ -27,6 +27,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -88,6 +89,7 @@ public class DrivingCourseAttributeController extends BaseController {
      */
     @GetMapping("/Dtl/{attributeId}")
     @Operation(summary = "查询学习资料详情")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R selectById(@PathVariable Long attributeId){
         // 查询课程详情（含当前用户学习进度）
         DrivingCourseAttributeVO drivingCourseAttributeVOS = drivingCourseAttributeService.
@@ -129,6 +131,7 @@ public class DrivingCourseAttributeController extends BaseController {
      */
     @Operation(summary = "查询课程下的具体小节信息")
     @GetMapping("/selectContent/{contentId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R selectContent(@PathVariable Long contentId){
         DrivingCourseAndContentVo drivingCourseAndContentVo = drivingContentService.selectContentWithPrevNext(contentId);
         if (drivingCourseAndContentVo != null) {
@@ -152,6 +155,7 @@ public class DrivingCourseAttributeController extends BaseController {
      */
     @Operation(summary = "查询学习资料列表")
     @GetMapping("/list")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public TableDataInfo<List<DrivingCourseStudentListVo>> list(@Parameter(description = "课程名称") String name){
         // 按课程名称模糊搜索
         LambdaQueryWrapper<DrivingCourseAttribute> lambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -189,6 +193,7 @@ public class DrivingCourseAttributeController extends BaseController {
      */
     @Operation(summary = "新增学习课程")
     @PostMapping("/save")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R insert(@RequestBody DrivingCourseAttributeCreate attributeCreate){
         // 校验课程名称唯一性
         LambdaQueryWrapper<DrivingCourseAttribute> lambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -212,6 +217,7 @@ public class DrivingCourseAttributeController extends BaseController {
      */
     @Operation(summary = "修改学习课程")
     @PutMapping("/update")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R update(@RequestBody DrivingCourseAttributeUpdate attributeUpdate){
         // 校验修改后的名称是否与其他课程冲突
         LambdaQueryWrapper<DrivingCourseAttribute> lambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -236,6 +242,7 @@ public class DrivingCourseAttributeController extends BaseController {
      */
     @Operation(summary = "删除学习课程")
     @DeleteMapping("/delete/{attributeId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R delete(@PathVariable Long attributeId){
         // 检查课程下是否存在标签（级联保护）
         LambdaQueryWrapper<DrivingLabel> lambdaQueryWrapper = new LambdaQueryWrapper<>();

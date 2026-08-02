@@ -21,13 +21,14 @@ import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.page.PageQuery;
 import com.mashang.starmate.common.page.TableDataInfo;
 import com.mashang.starmate.common.utils.StringUtils;
-import com.mashang.starmate.system.service.ISysDictDataService;
+import com.mashang.starmate.service.manager.ISysDictDataService;
 
 import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -79,6 +80,7 @@ public class DrivingLocationController extends BaseController {
      * 返回值: R 创建结果
      * </p>
      */
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     @Operation(summary = "新增地点")
     @PostMapping("/create")
     public R create(@RequestBody DrivingLocationCreate drivingLocationCreate){
@@ -98,6 +100,7 @@ public class DrivingLocationController extends BaseController {
      */
     @Operation(summary = "修改地点")
     @PostMapping("/update")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public R update(@RequestBody DrivingLocationUpdate drivingLocationUpdate){
         DrivingLocation create = DrivingLocationMapping.INSTANCE.toUpdate(drivingLocationUpdate);
         // 校验地点名称唯一性（排除自身）
@@ -128,6 +131,7 @@ public class DrivingLocationController extends BaseController {
      */
     @Operation(summary = "分页查询地点")
     @GetMapping("/list")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public TableDataInfo<List<DrivingLocationListVo>> list(@Validated PageQuery pageQuery,
                                                            DrivingLocationQuery drivingLocationQuery) {
         LambdaQueryWrapper<DrivingLocation> lqw = new LambdaQueryWrapper<>();
@@ -167,6 +171,7 @@ public class DrivingLocationController extends BaseController {
      * 返回值: R 删除结果
      * </p>
      */
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     @Operation(summary = "删除地点")
     @DeleteMapping("/delete/{locationId}")
     public R delete(@PathVariable Long locationId){
@@ -187,6 +192,7 @@ public class DrivingLocationController extends BaseController {
      *   4. 通过字典服务转换状态码和类型码为中文名称
      * </p>
      */
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     @Operation(summary = "查询地点详情")
     @GetMapping("dtl/{locationId}")
     public R dtl(@PathVariable Long locationId){
@@ -244,6 +250,7 @@ public class DrivingLocationController extends BaseController {
      */
     @Operation(summary = "查询所有省或市或县")
     @GetMapping("area/select/{level}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public R<List<AreaListVO>> select(@Parameter(description = "行政级别：1是省级，2是市级，3是县级") @PathVariable Long level){
         LambdaQueryWrapper<Area> areaLambdaQueryWrapper = new LambdaQueryWrapper<>();
         areaLambdaQueryWrapper.eq(Area::getLevel, level);
@@ -264,6 +271,7 @@ public class DrivingLocationController extends BaseController {
      */
     @Operation(summary = "查询所有市")
     @GetMapping("city/select/{parentId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public R<List<AreaListVO>> selectCity(@Parameter(description = "省id") @PathVariable Long parentId){
         LambdaQueryWrapper<Area> areaLambdaQueryWrapper = new LambdaQueryWrapper<>();
         areaLambdaQueryWrapper.eq(Area::getLevel, "2");
@@ -285,6 +293,7 @@ public class DrivingLocationController extends BaseController {
      */
     @Operation(summary = "查询所有县")
     @GetMapping("county/select/{parentId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public R<List<AreaListVO>> selectcounty(@Parameter(description = "市id") @PathVariable Long parentId){
         LambdaQueryWrapper<Area> areaLambdaQueryWrapper = new LambdaQueryWrapper<>();
         areaLambdaQueryWrapper.eq(Area::getLevel, "3");

@@ -18,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -59,6 +60,7 @@ public class DrivingCarController extends BaseController {
      */
     @GetMapping("/drivingCarList")
     @Operation(summary = "查询车辆列表")
+    @PreAuthorize("@myExpressionUtil.myAuthority('car:manager')")
     public TableDataInfo<DrivingCarListVo> getDrivingCarList(PageQuery pageQuery) {
         Page<DrivingCarListVo> objectPage = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         Page<DrivingCarListVo> drivingCarByPage = drivingCarService.getDrivingCarByPage(objectPage);
@@ -75,6 +77,7 @@ public class DrivingCarController extends BaseController {
      */
     @GetMapping("/getStats")
     @Operation(summary = "查询所有车辆状态")
+    @PreAuthorize("@myExpressionUtil.myAuthority('car:manager')")
     public Map<String,Object> getCarStats(){
         return drivingCarService.getCarStats();
     }
@@ -91,6 +94,7 @@ public class DrivingCarController extends BaseController {
      */
     @GetMapping("/getCarList")
     @Operation(summary = "查询车辆")
+    @PreAuthorize("@myExpressionUtil.myAuthority('car:manager')")
     public TableDataInfo<DrivingCar> getCarList(DrivingCarQuery  drivingCarQuery,PageQuery pageQuery) {
         Page<DrivingCar> list = drivingCarService.selectList(drivingCarQuery,pageQuery);
         if (Objects.nonNull(list)) {
@@ -110,6 +114,7 @@ public class DrivingCarController extends BaseController {
      */
     @GetMapping("/getCarOne")
     @Operation(summary = "查询车辆详情")
+    @PreAuthorize("@myExpressionUtil.myAuthority('car:manager')")
     public R getOneCar(Long carId) {
         // 校验车辆ID不能为空
         if (Objects.isNull(carId)) {
@@ -128,6 +133,7 @@ public class DrivingCarController extends BaseController {
      */
     @PostMapping("/createCar")
     @Operation(summary = "新增车辆")
+    @PreAuthorize("@myExpressionUtil.myAuthority('car:manager')")
     public R createCar(DrivingCarCreate create) {
         DrivingCarListVo vo = drivingCarService.insertCar(create);
         if (Objects.isNull(vo)) {
@@ -146,6 +152,7 @@ public class DrivingCarController extends BaseController {
      */
     @PutMapping
     @Operation(summary = "修改车辆")
+    @PreAuthorize("@myExpressionUtil.myAuthority('car:manager')")
     public R updateCar(DrivingCarUpdate update) {
         DrivingCarListVo drivingCarListVo = drivingCarService.updateCar(update);
         if (Objects.isNull(drivingCarListVo)) {
@@ -167,6 +174,7 @@ public class DrivingCarController extends BaseController {
      */
     @GetMapping
     @Operation(summary = "查询车辆维修/保养记录")
+    @PreAuthorize("@myExpressionUtil.myAuthority('car:manager')")
     public TableDataInfo<DrivingPayRecordVo> getCar(Long carId,PageQuery pageQuery) {
         // 校验车辆ID存在
         if (Objects.isNull(carId)) {

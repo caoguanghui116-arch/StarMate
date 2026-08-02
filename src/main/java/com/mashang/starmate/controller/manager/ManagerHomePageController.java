@@ -18,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -86,6 +87,7 @@ public class ManagerHomePageController extends BaseController {
      */
     @Operation(summary = "管理端----数据概览")
     @GetMapping("/manager/overview")
+    @PreAuthorize("@myExpressionUtil.myAuthority('data:manager')")
     public R<ManagerDataOverviewDtlVo> managerDataOverview(){
         // 当前的学员总人数
         int allCount = (int) studentService.count();

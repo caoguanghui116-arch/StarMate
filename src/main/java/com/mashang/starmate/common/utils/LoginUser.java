@@ -1,13 +1,18 @@
 package com.mashang.starmate.common.utils;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.mashang.starmate.domain.entity.SysUser;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 /**
  * Spring Security 登录用户封装 —— 实现 UserDetails 接口。
@@ -25,10 +30,24 @@ import java.util.Collection;
  */
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)  // Redis 反序列化时忽略未知字段
+@AllArgsConstructor
 public class LoginUser implements UserDetails {
 
     /** 系统用户实体 */
     private SysUser user;
+
+    // 用来保存用户的权限信息
+    private List<String> permissions;
+
+    @JsonIgnore// 不手动添加的话后去反序列化会出现异常
+// 权限集合需要转换成这种类型的Security才能判断
+    private List<GrantedAuthority> authorities;
+
+    // 写一个构造函数用来接收权限集合
+    public LoginUser(SysUser user, List<String> permissions) {
+        this.user = user;
+        this.permissions = permissions;
+    }
 
     /** JWT Token */
     private String token;
@@ -63,6 +82,17 @@ public class LoginUser implements UserDetails {
      */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
+
+//        // 把permissions中的权限封装成对应的SimpleGrantedAuthority对象
+//        if (authorities == null) {
+//            authorities = new ArrayList<>();
+//        }
+//        // 循环将权限字符串封装成需要的集合
+//        for (String p : permissions) {
+//            SimpleGrantedAuthority authority = new SimpleGrantedAuthority(p);
+//            authorities.add(authority);
+//        }
+//        return authorities;
         return null;
     }
 

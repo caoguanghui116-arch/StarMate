@@ -22,6 +22,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -63,6 +64,7 @@ public class DrivingStudentManagerController extends BaseController {
      */
     @GetMapping("/list")
     @Operation(summary = "分页查询学员列表")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public TableDataInfo<DrivingStudentListVo1> getList(PageQuery pageQuery) {
         Page<DrivingStudentListVo1> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         Page<DrivingStudentListVo1> result = drivingStudentManagerService.getList(page);
@@ -81,6 +83,7 @@ public class DrivingStudentManagerController extends BaseController {
      */
     @GetMapping("/selectOne")
     @Operation(summary = "查询学员个体")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public TableDataInfo<DrivingStudentListVo1> selectOne(DrivingStudentQuery query, PageQuery pageQuery) {
         Page<DrivingStudentListVo1> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
         Page<DrivingStudentListVo1> page1 = drivingStudentManagerService.selectOne(query, page);
@@ -100,6 +103,7 @@ public class DrivingStudentManagerController extends BaseController {
      */
     @PostMapping("/createStudent")
     @Operation(summary = "新增学员")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public R createStudent(DrivingStudentCreate dto) {
         DrivingStudentListVo drivingStudentListVo = drivingStudentManagerService.insertStudent(dto);
         if (drivingStudentListVo == null) {
@@ -118,6 +122,7 @@ public class DrivingStudentManagerController extends BaseController {
      */
     @PutMapping("/updateStudent")
     @Operation(summary = "修改学员")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public R updateStudent(DrivingStudentManagerUpdate dto) {
         DrivingStudentListVo drivingStudentListVo = drivingStudentManagerService.updateStudent(dto);
         if (drivingStudentListVo == null) {
@@ -137,6 +142,7 @@ public class DrivingStudentManagerController extends BaseController {
      */
     @DeleteMapping("/studentId")
     @Operation(summary = "删除学员信息")
+    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
     public R studentId(@RequestParam(value = "studentId", required = true) Long studentId) {
         int i = drivingStudentManagerService.deleteById(studentId);
         if (i > 0) {
@@ -153,20 +159,21 @@ public class DrivingStudentManagerController extends BaseController {
      * 业务逻辑: 查询所有学员（最多10000条），转换为导出VO后导出Excel
      * </p>
      */
-    @Operation(summary = "导出学员信息Excel")
-    @Log(title = "学员信息导出", businessType = BusinessType.EXPORT)
-    @GetMapping("/export")
-    public void export(HttpServletResponse response) {
-        Page<DrivingStudentListVo1> page = new Page<>(1, 10000);
-        Page<DrivingStudentListVo1> result = drivingStudentManagerService.getList(page);
-        List<StudentExportVo> exportList = new ArrayList<>();
-        for (DrivingStudentListVo1 vo : result.getRecords()) {
-            StudentExportVo export = new StudentExportVo();
-            BeanUtils.copyProperties(vo, export);
-            exportList.add(export);
-        }
-        EasyExcelUtils.export(response, "学员信息", "学员信息",
-                StudentExportVo.class, exportList);
-    }
+//    @Operation(summary = "导出学员信息Excel")
+//    @Log(title = "学员信息导出", businessType = BusinessType.EXPORT)
+//    @GetMapping("/export")
+//    @PreAuthorize("@myExpressionUtil.myAuthority('locatin:manager')")
+//    public void export(HttpServletResponse response) {
+//        Page<DrivingStudentListVo1> page = new Page<>(1, 10000);
+//        Page<DrivingStudentListVo1> result = drivingStudentManagerService.getList(page);
+//        List<StudentExportVo> exportList = new ArrayList<>();
+//        for (DrivingStudentListVo1 vo : result.getRecords()) {
+//            StudentExportVo export = new StudentExportVo();
+//            BeanUtils.copyProperties(vo, export);
+//            exportList.add(export);
+//        }
+//        EasyExcelUtils.export(response, "学员信息", "学员信息",
+//                StudentExportVo.class, exportList);
+//    }
 
 }

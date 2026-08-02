@@ -14,6 +14,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -60,6 +61,7 @@ public class MyAppointmentController extends BaseController {
      */
     @Operation(summary = "查询我所有预约")
     @GetMapping("my/all")
+    @PreAuthorize("@myExpressionUtil.myAuthority('manager:manager')")
     public R<List<MyAppointmentDtlVo>> getMyAllAppointment(String status){
         return R.ok(appointmentService.myAllAppointment(status));
     }
@@ -75,6 +77,7 @@ public class MyAppointmentController extends BaseController {
     @Operation(summary = "联系教练")
     @GetMapping("/contact/instructor/{appointmentId}")
     @Parameter(name = "appointmentId", description = "预约id")
+    @PreAuthorize("@myExpressionUtil.myAuthority('manager:manager')")
     public R<ContactInstructorVo> getContactInstructor(@PathVariable Long appointmentId){
         return R.ok(appointmentService.getContactInstructor(appointmentId));
     }
@@ -91,6 +94,7 @@ public class MyAppointmentController extends BaseController {
     @Operation(summary = "取消预约")
     @DeleteMapping("/{appointmentId}")
     @Parameter(name = "appointmentId", description = "预约id")
+    @PreAuthorize("@myExpressionUtil.myAuthority('manager:manager')")
     public R deleteAppointment(@PathVariable Long appointmentId) {
         return toR(appointmentService.deleteAppointment(appointmentId));
     }
@@ -105,6 +109,7 @@ public class MyAppointmentController extends BaseController {
      */
     @Operation(summary = "评价教练")
     @PostMapping("/create/rating")
+    @PreAuthorize("@myExpressionUtil.myAuthority('manager:manager')")
     public R createRating(@RequestBody @Validated AddRating addRating) {
         return toR(appointmentService.createRating(addRating));
     }

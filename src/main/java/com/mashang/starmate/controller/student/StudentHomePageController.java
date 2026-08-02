@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -68,6 +69,7 @@ StudentHomePageController extends BaseController {
      */
     @Operation(summary = "学员端----数据概览")
     @GetMapping("/student/overview")
+    @PreAuthorize("@myExpressionUtil.myAuthority('data:manager')")
     public R studentDataOverview() {
         // 获取当前登录用户ID
         Long userId = SecurityUtils.getUserId();

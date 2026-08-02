@@ -5,6 +5,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.ComponentScan;
+import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 
 /**
  * StarMate驾校管理系统 Spring Boot 启动类
@@ -46,7 +48,8 @@ import org.springframework.context.annotation.ComponentScan;
 @EnableCaching           // 启用 Spring 缓存抽象
 @SpringBootApplication   // Spring Boot 自动配置 + 组件扫描 + 配置类标识
 @ComponentScan({"com.mashang"})                        // 扫描 com.mashang 包下所有组件（含外部依赖的公共组件）
-@MapperScan({"com.mashang.starmate.mapper"})           // 扫描 MyBatis Mapper 接口并自动注册代理实现
+@MapperScan({"com.mashang.starmate.mapper"})// 扫描 MyBatis Mapper 接口并自动注册代理实现
+@EnableGlobalMethodSecurity(prePostEnabled = true)//等同于@EnableGlobalMethodSecurity(prePostEnabled = true)
 public class StarMateApplication {
 
     /**

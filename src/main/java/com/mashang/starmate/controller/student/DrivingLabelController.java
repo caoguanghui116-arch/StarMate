@@ -17,6 +17,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -62,6 +63,7 @@ public class DrivingLabelController extends BaseController {
      */
     @Operation(summary = "新增学习标签")
     @PostMapping("/save")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R insert(@RequestBody DrivingLabelCreate drivingLabelCreate){
         // 校验标签名称唯一性
         LambdaQueryWrapper<DrivingLabel> lambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -83,6 +85,7 @@ public class DrivingLabelController extends BaseController {
      * 业务逻辑: 修改前检查新名称是否与其他标签冲突（排除自身）
      * </p>
      */
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     @Operation(summary = "修改学习标签")
     @PutMapping("/update")
     public R update(@RequestBody DrivingLabelUpdate lableUpdate){
@@ -107,6 +110,7 @@ public class DrivingLabelController extends BaseController {
      * 业务逻辑: 删除前检查标签下是否存在小节，存在小节则不允许删除（级联保护）
      * </p>
      */
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     @Operation(summary = "删除学习标签")
     @DeleteMapping("/delete/{lableId}")
     public R delete(@PathVariable Long lableId){

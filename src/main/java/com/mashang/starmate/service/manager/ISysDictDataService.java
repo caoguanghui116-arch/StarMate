@@ -1,4 +1,4 @@
-package com.mashang.starmate.system.service;
+package com.mashang.starmate.service.manager;
 
 /**
  * 字典数据服务接口

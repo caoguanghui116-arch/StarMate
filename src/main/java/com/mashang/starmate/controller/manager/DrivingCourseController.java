@@ -37,6 +37,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -96,6 +97,7 @@ public class DrivingCourseController extends BaseController {
      */
     @GetMapping("/list")
     @Operation(summary = "分页查询课程列表")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public TableDataInfo<List<DrivingCourseListVo>> list(@Validated PageQuery pageQuery,
                                                          DrivingCourseQuery drivingCourseQuery) {
         Page<DrivingCourse> page = new Page<>(pageQuery.getPageNum(), pageQuery.getPageSize());
@@ -148,6 +150,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "查询课程详情")
     @GetMapping("/dtl/{courseId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R selectById(@PathVariable Long courseId) {
         DrivingCourseDtlVo drivingCourseDtlVo = drivingCourseService.selectByCourseId(courseId);
         if (drivingCourseDtlVo != null) {
@@ -168,6 +171,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "新增课程")
     @PostMapping("/createCourse")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R createCourse(@RequestBody DrivingCourseCreate drivingCourseCreate) {
         DrivingCourse create = DrivingCourseMapping.INSTANCE.toCreate(drivingCourseCreate);
         // 校验课程名称唯一性
@@ -193,6 +197,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "修改课程")
     @PutMapping("/updateCourse")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R updateCourse(@RequestBody DrivingCourseUpdate drivingCourseUpdate) {
         DrivingCourse update = DrivingCourseMapping.INSTANCE.toUpdate(drivingCourseUpdate);
         // 校验修改后的课程名称是否与其他课程冲突
@@ -219,6 +224,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "删除课程")
     @DeleteMapping("deleteCourseId/{courseId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R deleteCourse(@PathVariable Long courseId) {
         // 检查课程下是否存在章，防止孤儿数据
         LambdaQueryWrapper<DrivingChapter> lambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -240,6 +246,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "统计理论课程")
     @GetMapping("/theoreticalCourses/count")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R theoreticalCourses(){
         LambdaQueryWrapper<DrivingCourse> theoreticalCourses = new LambdaQueryWrapper<>();
         theoreticalCourses.eq(DrivingCourse::getType, "0"); // type=0 表示理论课程
@@ -262,6 +269,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "统计实操课程")
     @GetMapping("/practicalCourses/count")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R practicalCourses() {
         LambdaQueryWrapper<DrivingCourse> practicalCourses = new LambdaQueryWrapper<>();
         practicalCourses.eq(DrivingCourse::getType, "1"); // type=1 表示实操课程
@@ -284,6 +292,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "统计进行中课程")
     @GetMapping("/ingCourses/count")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R ingCourses() {
         LambdaQueryWrapper<DrivingCourse> ingCourses = new LambdaQueryWrapper<>();
         ingCourses.eq(DrivingCourse::getStatus, "0"); // status=0 表示进行中
@@ -306,6 +315,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "统计已结束课程")
     @GetMapping("/overCourses/count")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R overCourses() {
         LambdaQueryWrapper<DrivingCourse> overCourses = new LambdaQueryWrapper<>();
         overCourses.eq(DrivingCourse::getStatus, "2"); // status=2 表示已结束
@@ -330,6 +340,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "新增章")
     @PostMapping("/createChapter")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R createChapter(@RequestBody DrivingChapterCreate drivingChapterCreate) {
         DrivingChapter create = DrivingChapterMapping.INSTANCE.toCreate(drivingChapterCreate);
         // 校验章名称唯一性
@@ -355,6 +366,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "修改章")
     @PutMapping("/updateChapter")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R updateChapter(@RequestBody DrivingChapterUpdate drivingChapterUpdate) {
         DrivingChapter update = DrivingChapterMapping.INSTANCE.toUpdate(drivingChapterUpdate);
         LambdaQueryWrapper<DrivingChapter> lqw = new LambdaQueryWrapper<>();
@@ -383,6 +395,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "删除章")
     @DeleteMapping("/deleteChapterId/{chapterId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R deleteChapter(@PathVariable Long chapterId) {
         // 检查章下是否存在小节
         LambdaQueryWrapper<DrivingSection> lambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -405,6 +418,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "新增小节")
     @PostMapping("/createSection")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R createSection(@RequestBody DrivingSectionCreate drivingSectionCreate) {
         int save = drivingSectionService.insertSection(drivingSectionCreate);
         return toR(save);
@@ -420,6 +434,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "修改小节")
     @PostMapping("/updateSection")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R createSection(@RequestBody DrivingSectionUpdate drivingSectionUpdate) {
         int updated = drivingSectionService.updateSection(drivingSectionUpdate);
         return toR(updated);
@@ -435,6 +450,7 @@ public class DrivingCourseController extends BaseController {
      */
     @Operation(summary = "删除小节")
     @DeleteMapping("deleteSectionId/{sectionId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R removeSection(@PathVariable Long sectionId){
         boolean b = drivingSectionService.removeById(sectionId);
         return toR(b);
@@ -448,19 +464,20 @@ public class DrivingCourseController extends BaseController {
      * 业务逻辑: 查询所有课程数据，转换为导出VO后使用EasyExcel导出
      * </p>
      */
-    @Operation(summary = "导出课程信息Excel")
-    @Log(title = "课程信息导出", businessType = BusinessType.EXPORT)
-    @GetMapping("/export")
-    public void export(HttpServletResponse response) {
-        List<DrivingCourse> list = drivingCourseService.list();
-        List<CourseExportVo> exportList = new ArrayList<>();
-        for (DrivingCourse entity : list) {
-            CourseExportVo vo = new CourseExportVo();
-            BeanUtils.copyProperties(entity, vo);
-            exportList.add(vo);
-        }
-        EasyExcelUtils.export(response, "课程信息", "课程信息",
-                CourseExportVo.class, exportList);
-    }
+//    @Operation(summary = "导出课程信息Excel")
+//    @Log(title = "课程信息导出", businessType = BusinessType.EXPORT)
+//    @GetMapping("/export")
+//    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
+//    public void export(HttpServletResponse response) {
+//        List<DrivingCourse> list = drivingCourseService.list();
+//        List<CourseExportVo> exportList = new ArrayList<>();
+//        for (DrivingCourse entity : list) {
+//            CourseExportVo vo = new CourseExportVo();
+//            BeanUtils.copyProperties(entity, vo);
+//            exportList.add(vo);
+//        }
+//        EasyExcelUtils.export(response, "课程信息", "课程信息",
+//                CourseExportVo.class, exportList);
+//    }
 
 }

@@ -36,12 +36,12 @@ public class Knife4jConfig {
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("医疗小程序患者端") // 文档标题
-                        .version("1.0") // 版本号
+                        .title("智慧驾校星管家") // 文档标题
+                        .version("2.1.0.0.1") // 版本号
                         .description(
-                                "基于SpringBoot开发的医疗小程序患者端，旨在为用户提供便捷的在线医疗咨询服务。" +
-                                        "项目涵盖首页推荐、医生检索、图文问诊、处方管理、" +
-                                        "订单支付、消息通知等功能模块，通过智能化推荐和高效的数据处理，提升患者就医体验和医疗资源利用效率"
+                                "：面向驾校业务场景的智慧驾培管理平台，围绕学员管理、教练管理、车辆管理、预约练车、订单支付等核心业务，实现\n" +
+                                        "驾校运营流程数字化。系统基于 RBAC 权限模型实现多角色访问控制，并结合 Redis 缓存、Lua 脚本等技术优化预约场景下的并发\n" +
+                                        "处理能力。"
                         )
                         .termsOfService("http://doc.xiaominfo.com") // 服务条款 URL
                         .license(new License().name("Apache 2.0").url("http://doc.xiaominfo.com")) // 许可证

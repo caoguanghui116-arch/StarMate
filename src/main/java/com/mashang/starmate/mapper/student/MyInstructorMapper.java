@@ -1,7 +1,7 @@
 package com.mashang.starmate.mapper.student;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.mashang.starmate.domain.entity.MyInstructor;
+import com.mashang.starmate.domain.vo.student.MyInstructor;
 import com.mashang.starmate.domain.vo.student.MyInstructorVo;
 import org.apache.ibatis.annotations.Param;
 

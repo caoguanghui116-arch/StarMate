@@ -1,5 +1,5 @@
 
-package com.mashang.starmate.controller.student;
+package com.mashang.starmate.controller.manager;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.mashang.starmate.domain.entity.DrivingCourseRecord;
@@ -17,6 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -74,6 +75,7 @@ public class DrivingCourseRecordController extends BaseController {
      */
     @Operation(summary = "新增学习记录")
     @PostMapping("/CourseRecord/save")
+    @PreAuthorize("@myExpressionUtil.myAuthority('learn:manager')")
     public R saveRecord(@RequestParam Long ContentId){
         // 检查是否已存在该小节的学习记录
         LambdaQueryWrapper<DrivingCourseRecord> lambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -113,6 +115,7 @@ public class DrivingCourseRecordController extends BaseController {
      */
     @Operation(summary = "更新观看时长")
     @PutMapping("/CourseRecord/update")
+    @PreAuthorize("@myExpressionUtil.myAuthority('learn:manager')")
     public R updateRecord(@RequestBody DrivingCourseRecordQuery drivingCourseRecordQuery){
         int i = drivingCourseRecordService.updateRecord(drivingCourseRecordQuery);
         return toR(i);

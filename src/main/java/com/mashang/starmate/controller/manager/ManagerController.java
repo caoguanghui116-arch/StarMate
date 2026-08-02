@@ -2,7 +2,7 @@ package com.mashang.starmate.controller.manager;
 
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.domain.param.manager.query.LoginUserQuery;
-import com.mashang.starmate.system.service.ISysUserService;
+import com.mashang.starmate.service.manager.ISysUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @Tag(name = "管理员登陆")
 @RestController
-@RequestMapping("/login")
+@RequestMapping("/manager")
 public class ManagerController {
 
     /** 用户服务接口，实际注入的是 UserServiceImpl */

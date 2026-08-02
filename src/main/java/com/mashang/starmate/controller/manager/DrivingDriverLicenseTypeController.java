@@ -16,12 +16,13 @@ import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.page.PageQuery;
 import com.mashang.starmate.common.page.TableDataInfo;
-import com.mashang.starmate.system.service.ISysDictDataService;
+import com.mashang.starmate.service.manager.ISysDictDataService;
 
 import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -71,6 +72,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      *   3. 将状态码通过字典服务转换为中文名称返回
      * </p>
      */
+    @PreAuthorize("@myExpressionUtil.myAuthority('license:manager')")
     @Operation(summary = "分页查询驾照类型")
     @GetMapping("/list")
     public TableDataInfo<List<DrivingDriverLicenseTypeListVo>> list(@Validated PageQuery pageQuery,
@@ -123,6 +125,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      */
     @Operation(summary = "新增驾照类型")
     @PostMapping("/create")
+    @PreAuthorize("@myExpressionUtil.myAuthority('license:manager')")
     public R createType(@RequestBody DrivingDriverLicenseTypeCreate drivingDriverLicenseTypeCreate){
         DrivingDriverLicenseType create = DrivingDirverLicenseTypeMapping.INSTANCE.toCreate(drivingDriverLicenseTypeCreate);
         // 校验驾照类型名称唯一性
@@ -147,6 +150,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      */
     @Operation(summary = "删除驾照类型")
     @DeleteMapping("/delete/{driverLicenseId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('license:manager')")
     public R deleteType(@PathVariable Long driverLicenseId){
         boolean b = drivingDriverLicenseTypeService.removeById(driverLicenseId);
         return toR(b);
@@ -163,6 +167,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      */
     @Operation(summary = "修改驾照类型")
     @PutMapping("/update")
+    @PreAuthorize("@myExpressionUtil.myAuthority('license:manager')")
     public R updateType(@RequestBody DrivingDriverLicenseTypeUpdate drivingDriverLicenseTypeUpdate){
         DrivingDriverLicenseType updateType =
                 DrivingDirverLicenseTypeMapping.INSTANCE.toupdate(drivingDriverLicenseTypeUpdate);
@@ -188,6 +193,7 @@ public class DrivingDriverLicenseTypeController extends BaseController {
      */
     @Operation(summary = "查询驾照类型详情")
     @GetMapping("/dtl/{driverLicenseId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('license:manager')")
     public R selectDtl(@PathVariable Long driverLicenseId){
         DrivingDriverLicenseType byId = drivingDriverLicenseTypeService.getById(driverLicenseId);
         DrivingDriverLicenseTypeDtlVo dtl = DrivingDirverLicenseTypeMapping.INSTANCE.toDtl(byId);

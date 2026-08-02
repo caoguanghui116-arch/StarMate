@@ -1,4 +1,4 @@
-package com.mashang.starmate.common.utils.poi;
+package com.mashang.starmate.common.utils;
 
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.annotation.ExcelProperty;

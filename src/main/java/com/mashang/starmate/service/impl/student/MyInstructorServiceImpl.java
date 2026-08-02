@@ -1,7 +1,7 @@
 package com.mashang.starmate.service.impl.student;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.mashang.starmate.domain.entity.MyInstructor;
+import com.mashang.starmate.domain.vo.student.MyInstructor;
 import com.mashang.starmate.domain.vo.student.MyInstructorVo;
 import com.mashang.starmate.mapper.student.MyInstructorMapper;
 import com.mashang.starmate.service.student.IMyInstructorService;

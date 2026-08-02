@@ -1,6 +1,6 @@
-package com.mashang.starmate.system.service.impl;
+package com.mashang.starmate.service.impl.manager;
 
-import com.mashang.starmate.system.service.ISysDictDataService;
+import com.mashang.starmate.service.manager.ISysDictDataService;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;

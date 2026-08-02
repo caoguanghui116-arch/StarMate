@@ -50,6 +50,7 @@ import org.springframework.beans.BeanUtils;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 
 import org.springframework.web.bind.annotation.*;
@@ -108,6 +109,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "待审核预约条数")
     @GetMapping("/awaiting/approval")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R awaitingApproval(){
         return R.ok(appointmentService.awaitingApproval());
     }
@@ -121,6 +123,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "已确认预约条数")
     @GetMapping("/confirm/approval")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R confirmApproval(){
         return R.ok(appointmentService.confirmApproval());
     }
@@ -135,6 +138,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "今日完成预约条数")
     @GetMapping("/completed/approval")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R completedTodayApproval(){
         return R.ok(appointmentService.completedTodayApproval());
     }
@@ -148,6 +152,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "已取消预约条数")
     @GetMapping("/cancel/approval")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R cancelApproval(){
         int i = appointmentService.completedTodayApproval();
         System.out.println(i);
@@ -171,6 +176,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "预约列表",description = "可以根据预约状态、学员姓名、手机号进行那个模糊以及根据教练名称和科目名称进行查询")
     @GetMapping("all/approval")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public TableDataInfo<ManagerAppointmentListVo> allApproval(@Validated PageQuery pageQuery, ManagerAppointmentQuery managerAppointmentQuery){
         // 调用Service层分页查询
         Page<ManagerAppointmentListVo> page =
@@ -192,6 +198,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "本周预约高峰统计结果",description = "count ≥ 10  → 高峰" + "5 ≤ count < 10 → 中峰" + "count < 5 → 低峰")
     @GetMapping("/weeklyPeak")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R weeklyPeak() {
         List<AppointmentPeakVO> peaks =
                 appointmentService.getWeeklyAppointmentPeaks();
@@ -207,6 +214,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "查询所有科目")
     @GetMapping("/subject")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R<List<AllSubjectVo>> allSubject(){
         return R.ok(subjectService.allSubject());
     }
@@ -220,6 +228,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "查询所有教练")
     @GetMapping("/instructor")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R allInstructor(){
         List<AllInstructorListVo> allInstructorListVos = instructorService.allnstructorList();
         return R.ok(allInstructorListVos);
@@ -235,6 +244,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "预约详情")
     @GetMapping("/appointment/dtl/{appointmentId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     @Parameter(name = "appointmentId", description = "预约id")
     public R<ManagerAppointmentListVo> appointmentDtl(@PathVariable Long appointmentId){
         return R.ok(appointmentService.appointmentDtl(appointmentId));
@@ -251,6 +261,7 @@ public class AppointmentManagerController extends BaseController {
     @Operation(summary = "通过预约")
     @PutMapping("/update/status/{appointmentId}")
     @Parameter(name = "appointmentId", description = "预约id")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R updateStatus(@PathVariable Long appointmentId) {
         return toR(appointmentService.updateStatus(appointmentId));
     }
@@ -266,6 +277,7 @@ public class AppointmentManagerController extends BaseController {
     @Operation(summary = "拒绝预约")
     @DeleteMapping("delete/{appointmentId}")
     @Parameter(name = "appointmentId", description = "预约id")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R deleteCourse(@PathVariable Long appointmentId) {
         return toR(appointmentService.managerDeleteAppointment(appointmentId));
     }
@@ -281,6 +293,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "Ai下周预测",description = "count ≥ 10  → 高峰" + "5 ≤ count < 10 → 中峰" + "count < 5 → 低峰")
     @PostMapping("/chat/appointment")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R chatAppointment() {
         return R.ok(appointmentService.getNextWeeklyAppointmentPeaks());
     }
@@ -295,6 +308,7 @@ public class AppointmentManagerController extends BaseController {
      */
     @Operation(summary = "Ai智能分析")
     @PostMapping("/smart/analysis")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R smartAnalysis() {
         return R.ok(appointmentService.smartAnalysis());
     }
@@ -309,28 +323,29 @@ public class AppointmentManagerController extends BaseController {
      * 业务逻辑: 最多导出10000条记录，将预约列表数据转换为导出VO再生成Excel
      * </p>
      */
-    @Operation(summary = "导出预约记录Excel")
-    @Log(title = "预约记录导出", businessType = BusinessType.EXPORT)
-    @GetMapping("/export")
-    public void export(HttpServletResponse response,
-                       ManagerAppointmentQuery query) {
-        // 设置分页参数，最多导出10000条
-        PageQuery pageQuery = new PageQuery();
-        pageQuery.setPageNum(1);
-        pageQuery.setPageSize(10000);
-        // 查询预约数据
-        Page<ManagerAppointmentListVo> result = appointmentService.page(pageQuery, query);
-        List<ManagerAppointmentListVo> records = result.getRecords();
-        // 转换为导出VO
-        List<AppointmentExportVo> exportList = new ArrayList<>();
-        for (ManagerAppointmentListVo vo : records) {
-            AppointmentExportVo export = new AppointmentExportVo();
-            BeanUtils.copyProperties(vo, export);
-            exportList.add(export);
-        }
-        // 使用EasyExcel工具类导出
-        EasyExcelUtils.export(response, "预约记录", "预约记录",
-                AppointmentExportVo.class, exportList);
-    }
+//    @Operation(summary = "导出预约记录Excel")
+//    @Log(title = "预约记录导出", businessType = BusinessType.EXPORT)
+//    @GetMapping("/export")
+//    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
+//    public void export(HttpServletResponse response,
+//                       ManagerAppointmentQuery query) {
+//        // 设置分页参数，最多导出10000条
+//        PageQuery pageQuery = new PageQuery();
+//        pageQuery.setPageNum(1);
+//        pageQuery.setPageSize(10000);
+//        // 查询预约数据
+//        Page<ManagerAppointmentListVo> result = appointmentService.page(pageQuery, query);
+//        List<ManagerAppointmentListVo> records = result.getRecords();
+//        // 转换为导出VO
+//        List<AppointmentExportVo> exportList = new ArrayList<>();
+//        for (ManagerAppointmentListVo vo : records) {
+//            AppointmentExportVo export = new AppointmentExportVo();
+//            BeanUtils.copyProperties(vo, export);
+//            exportList.add(export);
+//        }
+//        // 使用EasyExcel工具类导出
+//        EasyExcelUtils.export(response, "预约记录", "预约记录",
+//                AppointmentExportVo.class, exportList);
+//    }
 
 }

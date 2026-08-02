@@ -22,6 +22,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -77,6 +78,7 @@ public class StudentAppointmentController extends BaseController {
      */
     @Operation(summary = "添加预约")
     @PostMapping("/create/instructor")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R<StudentAppointmentVo> createStudentAppointment(@RequestBody @Validated CreateStudentAppointment createStudentAppointment){
         return R.ok(appointmentService.createAppointment(createStudentAppointment));
     }
@@ -90,6 +92,7 @@ public class StudentAppointmentController extends BaseController {
      */
     @Operation(summary = "查询所有教练")
     @GetMapping("/all/instructor")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R allInstructor(){
         List<AllInstructorListVo> allInstructorListVos = instructorService.allnstructorList();
         return R.ok(allInstructorListVos);
@@ -104,6 +107,7 @@ public class StudentAppointmentController extends BaseController {
      */
     @Operation(summary = "我的教练---(科目二)")
     @GetMapping("/my/instructor/two")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R myInstructorTwo(){
         return R.ok(instructorService.myInstructor());
     }
@@ -117,6 +121,7 @@ public class StudentAppointmentController extends BaseController {
      */
     @Operation(summary = "我的教练---(科目三)")
     @GetMapping("/my/instructor/three")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R myInstructorThree(){
         return R.ok(instructorService.myThreeInstructor());
     }
@@ -133,6 +138,7 @@ public class StudentAppointmentController extends BaseController {
     @Operation(summary = "在职教练预约时间安排")
     @GetMapping("/instructor/time/{instructorId}")
     @Parameter(name = "instructorId", description = "教练id")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R<ReservationSlot> reservationSlot(@PathVariable Long instructorId){
         // 查询在职状态的教练
         LambdaQueryWrapper<DrivingInstructor> wrapper = new LambdaQueryWrapper<>();
@@ -163,6 +169,7 @@ public class StudentAppointmentController extends BaseController {
      */
     @Operation(summary = "ai智能生成低峰时段")
     @GetMapping("/ai/low/peak/time")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     @Parameter(name = "Date", description = "预约日期", example = "yyyy-MM-dd")
     public R lowPeakTimeSlots(
             @RequestParam
@@ -183,6 +190,7 @@ public class StudentAppointmentController extends BaseController {
      */
     @Operation(summary = "ai教练推荐")
     @PostMapping("/ai/instructor")
+    @PreAuthorize("@myExpressionUtil.myAuthority('appointment:manager')")
     public R recommendInstructor(@RequestBody List<TimeSlotVO> timeSlot) {
         return R.ok(
                 appointmentService.recommendInstructor(timeSlot)

@@ -3,6 +3,8 @@ package com.mashang.starmate.common.vo;
 
 import com.mashang.starmate.common.constant.HttpStatus;
 import com.mashang.starmate.common.utils.StringUtils;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 import java.util.HashMap;
 import java.util.Objects;
@@ -49,7 +51,9 @@ import java.util.Objects;
  *
  * @author ruoyi
  */
-public class AjaxResult extends HashMap<String, Object>
+
+
+public class AjaxResult<T> extends HashMap<String, Object>
 {
     private static final long serialVersionUID = 1L;
 
@@ -242,5 +246,29 @@ public class AjaxResult extends HashMap<String, Object>
     {
         super.put(key, value);
         return this;
+    }
+
+    /**
+     * 授权失败的返回结果
+     *
+     * @param msg  成功信息
+     * @param data 返回的值
+     * @param <T>  返回值的泛型
+     * @return 返回AjaxResult对象
+     */
+    public static <T> AjaxResult<T> forbidden(String msg, T data) {
+        return new AjaxResult<T>(403, msg, data);
+    }
+
+    /**
+     * 401 未认证 / token失效
+     */
+    public static <T> AjaxResult<T> unAuth(String msg, T data) {
+        return new AjaxResult<>(401, msg, data);
+    }
+
+    // 重载：不带data
+    public static <T> AjaxResult<T> unAuth(String msg) {
+        return new AjaxResult<>(401, msg, null);
     }
 }

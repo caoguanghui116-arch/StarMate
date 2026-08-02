@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -52,6 +53,7 @@ public class DrivingStudentController extends BaseController {
      */
     @Operation(summary = "查询个人信息详情")
     @GetMapping("/list/{studentId}")
+    @PreAuthorize("@myExpressionUtil.myAuthority('person:manager')")
     public R select(@PathVariable Long studentId){
         DrivingStudentDtlVo drivingStudentDtlVo = drivingStudentService.selectById(studentId);
         // 补充邮箱信息（通过用户ID查询关联邮箱）
@@ -70,6 +72,7 @@ public class DrivingStudentController extends BaseController {
      */
     @Operation(summary = "修改个人信息")
     @PutMapping("/update")
+    @PreAuthorize("@myExpressionUtil.myAuthority('person:manager')")
     public R update(@RequestBody DrivingStudentUpdate drivingStudentUpdate){
         DrivingStudent update = DrivingStudentMapping.INSTANCE.toUpdtae(drivingStudentUpdate);
         boolean b = drivingStudentService.updateById(update);

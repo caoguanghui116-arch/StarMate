@@ -1,5 +1,5 @@
 
-package com.mashang.starmate.controller.student;
+package com.mashang.starmate.controller.manager;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.mashang.starmate.domain.entity.DrivingContent;
@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -29,7 +30,7 @@ import org.springframework.web.bind.annotation.*;
  * @author StarMate
  */
 @Slf4j
-@Tag(name = "学员端--学习小节管理")
+@Tag(name = "管理端--学习小节管理")
 @RestController
 @RequestMapping("/drivingContent")
 public class DrivingContentController extends BaseController {
@@ -50,6 +51,7 @@ public class DrivingContentController extends BaseController {
      */
     @Operation(summary = "新增学习小节")
     @PostMapping("/save")
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     public R insert(@RequestBody DrivingContentCreate create){
         int i = drivingContentService.insertContent(create);
         return toR(i);
@@ -64,6 +66,7 @@ public class DrivingContentController extends BaseController {
      * 业务逻辑: 修改前检查新名称是否与其他小节冲突（排除自身）
      * </p>
      */
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     @Operation(summary = "修改学习小节")
     @PutMapping("/update")
     public R update(@RequestBody DrivingContentUpdate drivingContentUpdate){
@@ -87,6 +90,7 @@ public class DrivingContentController extends BaseController {
      * 返回值: R 删除结果
      * </p>
      */
+    @PreAuthorize("@myExpressionUtil.myAuthority('course:manager')")
     @Operation(summary = "删除学习小节")
     @DeleteMapping("/delete/{contentId}")
     public R delete(@PathVariable Long contentId){

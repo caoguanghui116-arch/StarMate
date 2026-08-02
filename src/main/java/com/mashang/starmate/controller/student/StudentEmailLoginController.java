@@ -1,13 +1,14 @@
 
 package com.mashang.starmate.controller.student;
 
+import com.mashang.starmate.common.utils.JWTUtil;
 import com.mashang.starmate.common.utils.LoginUser;
 import com.mashang.starmate.common.vo.AjaxResult;
 import com.mashang.starmate.domain.entity.SysUser;
 import com.mashang.starmate.common.utils.StringUtils;
-import com.mashang.starmate.framework.web.service.TokenService;
-import com.mashang.starmate.system.service.ISysUserService;
 
+
+import com.mashang.starmate.service.manager.ISysUserService;
 import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
@@ -65,8 +66,8 @@ public class StudentEmailLoginController {
     /**
      * Token服务（生成和管理JWT令牌）
      */
-    @Autowired
-    private TokenService tokenService;
+//    @Autowired
+//    private TokenService tokenService;
 
     /**
      * 发件人邮箱地址（从配置文件spring.mail.username读取）
@@ -191,7 +192,8 @@ public class StudentEmailLoginController {
 
         // 5. 生成JWT Token
         LoginUser loginUser = new LoginUser(user);
-        String token = tokenService.createToken(loginUser);
+        String token = JWTUtil.createToken(user);
+
 
         // 6. 验证成功，删除验证码（防止重复使用）
         redisTemplate.delete(codeKey);

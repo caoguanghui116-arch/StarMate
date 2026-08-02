@@ -14,7 +14,7 @@ import com.mashang.starmate.domain.vo.manager.TimeGridVO;
 import com.mashang.starmate.mapping.manager.DrivingCoachTimeScheduleMapping;
 import com.mashang.starmate.service.manager.IDrivingCoachTimeScheduleService;
 import com.mashang.starmate.service.manager.IDrivingInstructorService;
-import com.mashang.starmate.service.manager.IMySysUserService;
+import com.mashang.starmate.service.manager.ISysUserService;
 import com.mashang.starmate.controller.base.BaseController;
 import com.mashang.starmate.common.vo.R;
 import com.mashang.starmate.common.utils.SecurityUtils;
@@ -25,6 +25,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -80,7 +81,7 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      * 系统用户服务（管理员个人信息查询）
      */
     @Autowired
-    private IMySysUserService mySysUserService;
+    private ISysUserService SysUserService;
 
     /**
      * 查询管理员个人信息详情
@@ -92,10 +93,11 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      */
     @GetMapping("selectUser")
     @Operation(summary = "查询管理员信息详情")
+    @PreAuthorize("@myExpressionUtil.myAuthority('person:manager')")
     public R selectByUserId(){
         // 从安全上下文中获取当前登录用户ID
         Long userId = SecurityUtils.getUserId();
-        ProfileInfoVO profileInfoVO = mySysUserService.selectByuserId(userId);
+        ProfileInfoVO profileInfoVO = SysUserService.selectByuserId(userId);
         return profileInfoVO != null ? R.ok(profileInfoVO) : R.fail();
     }
 
@@ -114,6 +116,7 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      */
     @PostMapping("/batchAdd")
     @Operation(summary = "批量新增教练时间安排")
+    @PreAuthorize("@myExpressionUtil.myAuthority('person:manager')")
     public R batchAddSchedule(@RequestBody @Valid List<DrivingCoachTimeScheduleCreate> scheduleList) {
         // 获取当前登录用户ID
         Long userId = SecurityUtils.getUserId();
@@ -169,6 +172,7 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      */
     @DeleteMapping("/delete")
     @Operation(summary = "批量取消可预约时间安排")
+    @PreAuthorize("@myExpressionUtil.myAuthority('person:manager')")
     public R deleteById(@RequestBody @Validated List<DrivingCoachTimeScheduleDelete> deleteList) {
         // 校验删除列表不为空
         if (deleteList == null || deleteList.isEmpty()) {
@@ -219,6 +223,7 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      */
     @GetMapping("/selectByUserId")
     @Operation(summary = "根据安排表查询教练信息")
+    @PreAuthorize("@myExpressionUtil.myAuthority('person:manager')")
     public R selectByUserId(@Validated DrivingCoachTimeScheduleCreateAndInstructQuery coachTimeScheduleCreateAndInstructQuery) {
         LocalDateTime startTime = coachTimeScheduleCreateAndInstructQuery.getStartTime();
         LocalDateTime endTime = coachTimeScheduleCreateAndInstructQuery.getEndTime();
@@ -264,6 +269,7 @@ public class DrivingCoachTimeScheduleController extends BaseController {
      */
     @Operation(summary = "新版查询时间安排")
     @GetMapping("/month")
+    @PreAuthorize("@myExpressionUtil.myAuthority('person:manager')")
     public R<List<TimeGridVO>> getCoachMonthTimeGrid(
             @RequestParam @Parameter(description = "标准年月格式，2026-10）",
                     required = true) String yearAndMonth) {

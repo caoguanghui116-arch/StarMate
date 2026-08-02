@@ -1,55 +1,53 @@
-package com.mashang.starmate.system.service.impl;
+package com.mashang.starmate.service.impl.manager;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.mashang.starmate.common.utils.JWTUtil;
+import com.mashang.starmate.common.utils.LoginUser;
 import com.mashang.starmate.common.utils.RedisUtil;
 import com.mashang.starmate.common.vo.AjaxResult;
-import com.mashang.starmate.domain.entity.MySysUser;
 import com.mashang.starmate.domain.entity.SysUser;
-import com.mashang.starmate.common.utils.LoginUser;
 import com.mashang.starmate.domain.param.manager.query.LoginUserQuery;
-import com.mashang.starmate.mapper.manager.MySysUserMapper;
-import com.mashang.starmate.system.service.ISysUserService;
+import com.mashang.starmate.domain.vo.manager.ProfileInfoVO;
+import com.mashang.starmate.mapper.manager.SysUserMapper;
+import com.mashang.starmate.service.manager.ISysUserService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+
 import java.util.Objects;
 
-/**
- * 系统用户服务实现类
- *
- * <p>实现 {@link ISysUserService} 接口，提供系统用户（管理员）的数据查询功能。
- * 该类位于 system 服务模块的实现层，通过 MyBatis-Plus 的 MySysUserMapper 操作数据库，
- * 并将查询结果从数据库实体 MySysUser 转换为业务领域实体 SysUser 返回给上层调用者。
- *
- * <h3>MySysUser 到 SysUser 的转换原因：</h3>
- * <ol>
- *   <li><b>数据库表与业务模型的解耦</b>：MySysUser 是直接映射数据库表结构的 ORM 实体（通常由 MyBatis-Plus 代码生成器生成），
- *       其字段命名和类型严格对应数据库列的定义；而 SysUser 是面向业务逻辑的领域实体，可以包含额外的计算属性或使用不同的字段命名风格。
- *       通过转换层隔离，当数据库表结构变更（如加字段、改名）时，只需修改 MySysUser 和转换逻辑，不影响上层 Controller/Service 代码</li>
- *   <li><b>安全性 - 敏感字段过滤</b>：MySysUser 可能包含数据库的所有字段（如密码明文、内部标识等），
- *       转换为 SysUser 时可以只复制需要的字段，避免敏感信息意外泄露到前端或日志中</li>
- *   <li><b>数据源适配</b>：MySysUserMapper 属于 manager 模块（mapper.manager），可能是多数据源场景下的特定数据源；
- *       SysUser 作为统一的领域实体，隐藏了底层数据源的具体实现细节</li>
- *   <li><b>遵循分层架构原则</b>：Service 层返回领域实体而非数据库实体，符合 DDD（领域驱动设计）中"应用层/领域层不应依赖基础设施层"的原则</li>
- * </ol>
- *
- * @author StarMate
- */
-@Service  // 标识该类为 Spring Service 层组件，被 @ComponentScan 扫描后注册到 IoC 容器
-public class SysUserServiceImpl implements ISysUserService {
+@Service
+public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements ISysUserService {
 
     /**
-     * MySysUser 数据库访问 Mapper
+     * 系统用户数据访问层
+     */
+    @Autowired
+    private SysUserMapper mapper;
+
+    /**
+     * 根据用户ID查询管理员个人资料
+     *
+     * @param userId 系统用户ID
+     * @return 管理员个人资料信息
+     */
+    @Override
+    public ProfileInfoVO selectByuserId(Long userId) {
+        return mapper.selectByuserId(userId);
+    }
+
+    /**
+     * SysUser 数据库访问 Mapper
      *
      * <p>由 MyBatis-Plus 的 @MapperScan 自动扫描并创建代理实现，注入到当前 Service 中。
      * 该 Mapper 属于 manager 模块，可能关联特定的数据源（如管理后台数据库）。
      */
     @Autowired
-    private MySysUserMapper mySysUserMapper;
+    private SysUserMapper sysUserMapper;
 
     @Autowired
     private RedisUtil redisUtil;
@@ -68,7 +66,7 @@ public class SysUserServiceImpl implements ISysUserService {
      *   <li>查询结果为 null 时，convertToSysUser 方法返回 null，上层调用方需判空处理</li>
      * </ol>
      *
-     * <p>Lambda 表达式（MySysUser::getEmail）提供编译期类型检查，避免手写字符串字段名导致的拼写错误。
+     * <p>Lambda 表达式（SysUser::getEmail）提供编译期类型检查，避免手写字符串字段名导致的拼写错误。
      *
      * @param email 用户邮箱地址
      * @return 转换后的 SysUser 领域实体，未找到时返回 null
@@ -76,14 +74,14 @@ public class SysUserServiceImpl implements ISysUserService {
     @Override
     public SysUser selectUserByEmail(String email) {
         // 构建类型安全的查询条件包装器
-        LambdaQueryWrapper<MySysUser> wrapper = new LambdaQueryWrapper<>();
+        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
         // 精确匹配邮箱，且未逻辑删除（delFlag = "0"）
-        wrapper.eq(MySysUser::getEmail, email)
-                .eq(MySysUser::getDelFlag, "0");
+        wrapper.eq(SysUser::getEmail, email)
+                .eq(SysUser::getDelFlag, "0");
         // 执行单条查询
-        MySysUser mySysUser = mySysUserMapper.selectOne(wrapper);
+        SysUser SysUser = sysUserMapper.selectOne(wrapper);
         // 将数据库实体转换为业务领域实体后返回
-        return convertToSysUser(mySysUser);
+        return convertToSysUser(SysUser);
     }
 
     /**
@@ -97,14 +95,14 @@ public class SysUserServiceImpl implements ISysUserService {
     @Override
     public SysUser selectUserByUserName(String userName) {
         // 构建类型安全的查询条件包装器
-        LambdaQueryWrapper<MySysUser> wrapper = new LambdaQueryWrapper<>();
+        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
         // 精确匹配用户名，且未逻辑删除（delFlag = "0"）
-        wrapper.eq(MySysUser::getUserName, userName)
-                .eq(MySysUser::getDelFlag, "0");
+        wrapper.eq(SysUser::getUserName, userName)
+                .eq(SysUser::getDelFlag, "0");
         // 执行单条查询
-        MySysUser mySysUser = mySysUserMapper.selectOne(wrapper);
+        SysUser SysUser = sysUserMapper.selectOne(wrapper);
         // 将数据库实体转换为业务领域实体后返回
-        return convertToSysUser(mySysUser);
+        return convertToSysUser(SysUser);
     }
 
     /**
@@ -119,9 +117,9 @@ public class SysUserServiceImpl implements ISysUserService {
     @Override
     public SysUser selectUserById(Long userId) {
         // 按主键直接查询
-        MySysUser mySysUser = mySysUserMapper.selectById(userId);
+        SysUser SysUser = sysUserMapper.selectById(userId);
         // 将数据库实体转换为业务领域实体后返回
-        return convertToSysUser(mySysUser);
+        return convertToSysUser(SysUser);
     }
 
     @Override
@@ -162,7 +160,7 @@ public class SysUserServiceImpl implements ISysUserService {
     }
 
     /**
-     * 将 MySysUser（数据库ORM实体）转换为 SysUser（业务领域实体）
+     * 将 SysUser（数据库ORM实体）转换为 SysUser（业务领域实体）
      *
      * <p>使用 Spring BeanUtils.copyProperties 进行同名字段的属性复制。该方法是浅拷贝，
      * 仅复制源对象中与目标对象同名的基本类型和引用类型字段。
@@ -170,10 +168,10 @@ public class SysUserServiceImpl implements ISysUserService {
      * <p>空值安全处理：当 source 为 null 时直接返回 null，避免 NullPointerException。
      * 调用方在使用返回值时需要自行判空。
      *
-     * @param source MySysUser 数据库实体，可能为 null（查询无结果时）
+     * @param source SysUser 数据库实体，可能为 null（查询无结果时）
      * @return 转换后的 SysUser 领域实体，source 为 null 时返回 null
      */
-    private SysUser convertToSysUser(MySysUser source) {
+    private SysUser convertToSysUser(SysUser source) {
         // 空值保护：查询无结果时 Mapper 返回 null，此处直接返回 null 给调用方
         if (source == null) {
             return null;

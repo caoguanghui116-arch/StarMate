@@ -1,4 +1,4 @@
-package com.mashang.starmate.domain.entity;
+package com.mashang.starmate.domain.vo.student;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

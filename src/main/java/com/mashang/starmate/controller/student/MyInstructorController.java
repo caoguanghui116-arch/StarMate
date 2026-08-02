@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -51,6 +52,7 @@ public class MyInstructorController extends BaseController {
      */
     @GetMapping
     @Operation(summary = "查询我的教练")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public R getMyInstructor(Long studentId) {
         MyInstructorVo myInstructorVo = myInstructorService.selectMyInstructorById(studentId);
         if (myInstructorVo == null) {
@@ -73,6 +75,7 @@ public class MyInstructorController extends BaseController {
      */
     @Operation(summary = "查询时段安排表")
     @GetMapping("/matrix/with-week")
+    @PreAuthorize("@myExpressionUtil.myAuthority('instructor:manager')")
     public Map<String, Object> getScheduleMatrixWithWeek(@RequestParam("studentId") Long studentId) {
         // 通过学员ID查询其教练的排班矩阵
         int[][] matrix = myInstructorService.createScheduleMatrixFromDB(studentId);
